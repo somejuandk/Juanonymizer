@@ -2,6 +2,18 @@
 
 Rapportér en mulig sårbarhed privat via GitHubs **Report a vulnerability**. Brug fiktive data, hvis du vil vise et eksempel. [Privat rapportering](https://github.com/somejuandk/Juanonymizer/security/advisories/new)
 
+## Beta 0.2.3
+
+Den testede fil hedder `Juanonymizer-0.2.3-arm64-local.dmg`. Dens SHA-256 er
+
+```text
+8d0f73b4d98149f8b466e9ca13a08bc7471f52d9c619317934b3d19721cefe98
+```
+
+Diskbilledet bestod integritetskontrol og appen bestod streng signaturkontrol. Fra diskbilledet testede vi lokal scanning og gendannelse med netværket blokeret. Alle 20 modelprøver, syv feltprøver og ni prøver af den præcise forhåndsvisning bestod. Vi prøvede også **Skjul og husk** i appen og gendannede den manuelt skjulte tekst i et omskrevet svar.
+
+Betaen bruger samme model og fastlåste Python-pakker som 0.2.2. Vurderingen af afhængighederne nedenfor stammer fra gennemgangen af 0.2.2. Appen er ad hoc-signeret og mangler Apples notarbekræftelse.
+
 ## Beta 0.2.2
 
 De 66 varsler fra 0.2.1 er gennemgået mod appens tekstfelt og den pakkede model. DaCy kaldte faktisk `torch.load` ved hver modelstart. 0.2.1 brugte almindelig pickle til de indbyggede vægte. Vi fandt ingen vej fra den indsatte tekst til valg af model, filsti eller checkpoint. 0.2.2 bruger PyTorch 2.15.0, og et kaldspor fra DMG’en bekræftede, at den begrænsede vægtindlæser behandler det samme checkpoint. Filelock er opdateret til 4.3.2 og Python til 3.11.18.

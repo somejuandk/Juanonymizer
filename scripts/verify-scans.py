@@ -27,3 +27,22 @@ for text, sensitive, label in examples:
     assert "".join(piece["text"] for piece in pieces) == text
     assert any(piece.get("kind") == label and sensitive in piece["text"] for piece in pieces), label
 print(f"{len(records)} reference cases and {len(examples)} field checks passed")
+
+# Exact output also checks that deadlines, punctuation and public links survive.
+review_cases = [
+    ("Ring til mig på 00 12 34 56 inden fredag.", "Ring til mig på [TELEFON] inden fredag."),
+    ("Mit nummer er 00123456.", "Mit nummer er [TELEFON]."),
+    ("Mit CPR-nummer er 1402800000.", "Mit CPR-nummer er [CPR]."),
+    ("Det gælder ordre 70631. Levering kl. 9–11.", "Det gælder ordre [ORDRENR]. Levering kl. 9–11."),
+    ("Ret min profil her: https://tilmelding.example.org/deltagere/ella-vang-427.", "Ret min profil her: [PROFILE_URL]."),
+    ("Se min profil (https://example.org/brugere/liva?id=421).", "Se min profil ([PROFILE_URL])."),
+    ("Se https://tilmelding.example.org/arrangementer/427.", "Se https://tilmelding.example.org/arrangementer/427."),
+    ("Ordrenummer: 00123456.", "Ordrenummer: [ORDRENR]."),
+    ("Der var 1402800000 enheder.", "Der var 1402800000 enheder."),
+]
+for text, expected in review_cases:
+    pieces = scanner["scan"](model, text)["pieces"]
+    assert "".join(piece["text"] for piece in pieces) == text
+    actual = "".join(f"[{p['kind']}]" if "kind" in p else p["text"] for p in pieces)
+    assert actual == expected, (text, actual, expected)
+print(f"{len(review_cases)} exact preview checks passed")

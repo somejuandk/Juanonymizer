@@ -5,12 +5,15 @@ import sys
 from pathlib import Path
 
 RULES = (
-    ("CPR", r"\b(?:cpr(?:-?nr\.?|-?nummer)?\s*[:.]?\s*)(?P<value>\d{6}[- ]?\d{4})\b"),
+    ("PROFILE_URL", r"""(?P<value>https?://[^\s/<>"']+/(?:[^\s/?#<>"']+/)*(?:deltagere|profil(?:er)?|profiles?|brugere|users)/[^\s<>"']+)"""),
+    ("CPR", r"\bcpr(?:[- ]?(?:nr\.?|nummer(?:et)?))?\s*(?:er\b\s*)?[:.]?\s*(?P<value>\d{6}[- ]?\d{4})\b"),
     ("CPR", r"(?<!\d)(?P<value>\d{6}-\d{4})(?!\d)"),
     ("MAIL", r"(?P<value>[\w.+%-]+@[\w.-]+\.[^\W\d_]{2,})"),
     ("REG_NR", r"\breg(?:istrerings)?\.?[- ]?(?:nr\.?|nummer)\s*[:.]?\s*(?P<value>\d{4})\b"),
     ("KONTO", r"\bkonto(?:nr\.?|nummer)?\s*[:.]?\s*(?P<value>\d{6,14})\b"),
     ("ADGANGSKODE", r"\b(?:nøgleboks(?:ens)?\s+(?:kode|pinkode)|kode[n]?\s+til\s+nøgleboksen)\s*(?:er|:)?\s*(?P<value>\d{4,8})\b"),
+    ("ORDRENR", r"\bordre(?:[- ]?(?:nr\.?|nummer(?:et)?))?\s*(?:er\b\s*)?[:#]?\s*(?P<value>\d+)\b"),
+    ("TELEFON", r"\bmit\s+(?:telefon)?nummer\s*(?:er\b\s*)?:?\s*(?P<value>(?:\+45\s*)?\d{8})\b"),
     ("TELEFON", r"(?<!\w)(?P<value>(?:\+45[ -]?)?\d{2}[ -]\d{2}[ -]\d{2}[ -]\d{2})(?!\d)"),
     ("TELEFON", r"(?:\+45\s*|\b(?:tlf\.?|telefon(?:nummer)?|ring(?:e)?(?: tilbage)?(?: til| på)?)\s*[:.]?\s*)(?P<value>\d{8})\b"),
 )
@@ -36,6 +39,13 @@ def scan(model, text):
     for priority, (kind, pattern) in enumerate(PATTERNS):
         for match in pattern.finditer(text):
             start, end = match.span("value")
+            if kind == "PROFILE_URL":
+                # Leave sentence punctuation and surrounding prose brackets in place.
+                value = match["value"].rstrip(".,;:!?")
+                for left, right in (("(", ")"), ("[", "]"), ("{", "}")):
+                    while value.endswith(right) and value.count(right) > value.count(left):
+                        value = value[:-1]
+                end = start + len(value)
             # Include the international prefix when it belongs to a compact number.
             if kind == "TELEFON" and match.group().startswith("+45"):
                 start = match.start()

@@ -27,25 +27,48 @@ struct Conversation {
         for piece in pieces {
             guard let kind = piece.kind else { text += piece.text; continue }
             // Byte-exact keys also preserve distinct spellings and Unicode normalization.
-            let key = Data(piece.text.utf8)
-            if let token = tokens[kind]?[key] {
-                text += token
-            } else {
-                var token: String
-                repeat {
-                    let id = UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(16)
-                    token = "[\(kind)_\(id)]"
-                } while originals[token] != nil || source.contains(token)
-                tokens[kind, default: [:]][key] = token
-                originals[token] = piece.text
-                text += token
-            }
+            text += token(for: piece.text, kind: kind, in: source)
             count += 1
         }
         return Preview(text: text, count: count)
     }
 
     private static let marker = try! NSRegularExpression(pattern: #"\[[A-Za-z][A-Za-z0-9_ -]*_[A-Za-z0-9-]+\]"#)
+
+    private mutating func token(for original: String, kind: String, in source: String) -> String {
+        let key = Data(original.utf8)
+        if let existing = tokens[kind]?[key] { return existing }
+        var token: String
+        repeat {
+            let id = UUID().uuidString.replacingOccurrences(of: "-", with: "").prefix(16)
+            token = "[\(kind)_\(id)]"
+        } while originals[token] != nil || source.contains(token)
+        tokens[kind, default: [:]][key] = token
+        originals[token] = original
+        return token
+    }
+
+    func canHide(_ selection: PreviewSelection?, in preview: Preview) -> Bool {
+        guard let selection, selection.text.utf8.elementsEqual(preview.text.utf8),
+              let range = Range(selection.range, in: preview.text),
+              !preview.text[range].trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        else { return false }
+        let text = preview.text as NSString
+        return !Self.marker.matches(in: preview.text, range: NSRange(location: 0, length: text.length))
+            .contains { match in
+                NSIntersectionRange(selection.range, match.range).length > 0 &&
+                    originals[text.substring(with: match.range)] != nil
+            }
+    }
+
+    mutating func hide(_ selection: PreviewSelection, in preview: Preview) -> Preview? {
+        guard canHide(selection, in: preview) else { return nil }
+        let text = preview.text as NSString
+        let original = text.substring(with: selection.range)
+        let marker = token(for: original, kind: "MANUEL", in: preview.text)
+        return Preview(text: text.replacingCharacters(in: selection.range, with: marker),
+                       count: preview.count + 1)
+    }
 
     func restore(_ reply: String) -> Preview {
         // Match against the reply once, so restored text can never trigger another substitution.
@@ -68,6 +91,54 @@ struct Conversation {
         }
         chunks.append(source.substring(from: cursor))
         return Preview(text: chunks.joined(), count: count, unknown: unknown)
+    }
+}
+
+struct PreviewSelection {
+    let text: String
+    let range: NSRange
+}
+
+struct SelectablePreview: NSViewRepresentable {
+    let text: String
+    @Binding var selection: PreviewSelection?
+
+    final class Coordinator: NSObject, NSTextViewDelegate {
+        let selection: Binding<PreviewSelection?>
+        init(_ selection: Binding<PreviewSelection?>) { self.selection = selection }
+
+        func textViewDidChangeSelection(_ notification: Notification) {
+            guard let view = notification.object as? NSTextView else { return }
+            let ranges = view.selectedRanges
+            selection.wrappedValue = ranges.count == 1 && view.selectedRange().length > 0
+                ? PreviewSelection(text: view.string, range: view.selectedRange()) : nil
+        }
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator($selection) }
+
+    func makeNSView(context: Context) -> NSScrollView {
+        let scroll = NSTextView.scrollableTextView()
+        let view = scroll.documentView as! NSTextView
+        view.isEditable = false
+        view.isSelectable = true
+        view.isRichText = false
+        view.font = .systemFont(ofSize: NSFont.systemFontSize)
+        view.textContainerInset = NSSize(width: 6, height: 8)
+        view.setAccessibilityLabel("Forhåndsvisning")
+        view.delegate = context.coordinator
+        return scroll
+    }
+
+    func updateNSView(_ scroll: NSScrollView, context: Context) {
+        let view = scroll.documentView as! NSTextView
+        guard !view.string.utf8.elementsEqual(text.utf8) else { return }
+        // SwiftUI resets the binding when replacing a preview. Ignore AppKit's
+        // selection notifications during the corresponding programmatic update.
+        view.delegate = nil
+        view.string = text
+        view.setSelectedRange(NSRange(location: 0, length: 0))
+        view.delegate = context.coordinator
     }
 }
 
@@ -119,6 +190,8 @@ struct ScanView: View {
     @State private var busy = false
     @State private var failed = false
     @State private var copied = false
+    @State private var selection: PreviewSelection?
+    @State private var manuallyHidden = false
     @State private var confirmReset = false
 
     private var protecting: Bool { mode == .protect }
@@ -127,6 +200,8 @@ struct ScanView: View {
 
     private func scanOrRestore() {
         copied = false
+        selection = nil
+        manuallyHidden = false
         if !protecting {
             restored = conversation.restore(reply)
             return
@@ -153,7 +228,7 @@ struct ScanView: View {
                 Spacer()
                 Button("Ny samtale") { confirmReset = true }.disabled(busy || conversation.isEmpty)
             }
-            .onChange(of: mode) { copied = false }
+            .onChange(of: mode) { copied = false; selection = nil }
             Label(protecting ? "Beskyt tekst" : "Gendan et svar", systemImage: protecting ? "lock.shield" : "lock.open")
                 .font(.title.bold())
             Text(protecting ? "Scan teksten, før du kopierer den til din AI-chat." :
@@ -163,24 +238,44 @@ struct ScanView: View {
                 .accessibilityLabel(protecting ? "Din tekst" : "Svar fra din AI-chat")
                 .overlay(RoundedRectangle(cornerRadius: 6).stroke(.secondary.opacity(0.35)))
                 .disabled(busy)
-                .onChange(of: input) { protected = nil; copied = false; failed = false }
+                .onChange(of: input) { protected = nil; selection = nil; manuallyHidden = false; copied = false; failed = false }
                 .onChange(of: reply) { restored = nil; copied = false }
             HStack {
                 Button(protecting ? "Scan tekst" : "Gendan oplysninger", action: scanOrRestore)
                     .keyboardShortcut(.return, modifiers: .command)
                     .disabled(busy || source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
-                              (protecting && input.unicodeScalars.count > 4000))
+                              (protecting && (input.unicodeScalars.count > 4000 || protected != nil)))
                 if busy { ProgressView().controlSize(.small); Text("Scanner lokalt…") }
                 Spacer()
                 if protecting { Text("\(input.unicodeScalars.count) / 4.000 tegn").foregroundStyle(.secondary) }
             }
             Divider()
-            Text("Forhåndsvisning").font(.headline)
-            ScrollView {
-                Text(verbatim: preview?.text ?? (failed && protecting ? "Scanningen mislykkedes. Prøv igen." : ""))
-                    .textSelection(.enabled)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(10)
+            HStack {
+                Text("Forhåndsvisning").font(.headline)
+                Spacer()
+                if protecting, let preview {
+                    Button("Skjul og husk") {
+                        guard let selection, let updated = conversation.hide(selection, in: preview) else { return }
+                        protected = updated
+                        self.selection = nil
+                        manuallyHidden = true
+                        copied = false
+                    }
+                    .disabled(!conversation.canHide(selection, in: preview))
+                    .help("Markér synlig tekst i forhåndsvisningen for at skjule den.")
+                }
+            }
+            Group {
+                if protecting, let preview {
+                    SelectablePreview(text: preview.text, selection: $selection)
+                } else {
+                    ScrollView {
+                        Text(verbatim: preview?.text ?? (failed && protecting ? "Scanningen mislykkedes. Prøv igen." : ""))
+                            .textSelection(.enabled)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(10)
+                    }
+                }
             }
             .frame(minHeight: 65)
             .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 6))
@@ -213,7 +308,8 @@ struct ScanView: View {
 
     private func status(_ preview: Preview) -> String {
         if protecting {
-            return preview.count == 0 ? "Ingen personoplysninger fundet. Gennemlæs teksten." : "Gennemlæs teksten før kopiering."
+            if manuallyHidden { return copied ? "Den opdaterede tekst er kopieret." : "Markeringen er skjult. Kopiér den opdaterede tekst." }
+            return preview.count == 0 ? "Ingen fund. Markér selv tekst, du vil skjule." : "Gennemlæs teksten. Markér mere, hvis det skal skjules."
         }
         if preview.unknown > 0 {
             return "\(preview.count) gendannet. Ukendte pladsholdere er bevaret (\(preview.unknown))."
@@ -263,7 +359,14 @@ struct Juanonymizer {
                       restored.count == result.count, restored.unknown == 1,
                       session.protect(detection.pieces, in: ScanView.example).text == result.text,
                       Conversation().restore(answer).count == 0 else { exit(3) }
-                print("OK: lokal scanning og gendannelse af svar")
+                let selection = PreviewSelection(text: result.text, range: (result.text as NSString).range(of: "fredag"))
+                guard let manual = session.hide(selection, in: result), manual.count == result.count + 1,
+                      !manual.text.contains("fredag"), manual.text.contains("[MANUEL_"),
+                      session.restore(manual.text).text == ScanView.example,
+                      session.hide(selection, in: manual) == nil,
+                      !session.canHide(PreviewSelection(text: manual.text, range: (manual.text as NSString).range(of: "MANUEL_")), in: manual),
+                      Conversation().restore(manual.text).count == 0 else { exit(4) }
+                print("OK: lokal scanning, manuel markering og gendannelse af svar")
             } catch { exit(1) }
             return
         }
