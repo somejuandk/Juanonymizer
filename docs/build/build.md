@@ -26,4 +26,6 @@ app="/Volumes/Juanonymizer/Juanonymizer.app"
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 "$app/Contents/Resources/Runtime/bin/python3.11" -I -B scripts/verify-scans.py
 ```
 
-Den sidste kontrol sammenholder de rå DaCy-markeringer med de 20 gemte kørsler og tester de syv feltkontroller separat. Det måler reproducerbarhed af den testede motor. Nye tekster og hele brugerrejsen kræver særskilt evaluering.
+Den sidste kontrol sammenholder de rå DaCy-markeringer med de 20 gemte kørsler og tester syv felter separat. Fra 0.2.3 kontrollerer den også den præcise forhåndsvisning i ni tilfælde, herunder CPR, telefon, ordre, profillinks og tekst, der skal bevares.
+
+For at prøve **Skjul og husk** i 0.2.3 kan du scanne eksempelmailen og markere ordet *fredag* i forhåndsvisningen. Klik på **Skjul og husk**, og brug den nye markør i et omskrevet svar under **Gendan svar**. Appen sætter *fredag* tilbage, når du vælger **Gendan oplysninger**. Hver markering gælder den valgte forekomst, og koblingen huskes i den åbne samtale.
