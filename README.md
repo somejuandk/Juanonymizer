@@ -6,11 +6,9 @@
 [![Kodelicens: Apache 2.0](https://img.shields.io/badge/licens-Apache_2.0-325D82)](LICENSE)
 [![GitHub-stjerner](https://img.shields.io/github/stars/somejuandk/Juanonymizer?style=flat&label=Stjerner)](https://github.com/somejuandk/Juanonymizer)
 
-**Skjul personoplysninger i din tekst, før du sender den til ChatGPT, Claude eller en anden AI-chat. Gendan dem i svaret, når du skal bruge det.**
+**Skjul personoplysninger i din tekst ved hjælp af en lokal dansk sprogmodel, før du sender den til ChatGPT, Claude eller en anden AI-chat. Gendan personoplysninger i svaret, når du skal bruge det igen.**
 
-En chat kan sagtens hjælpe dig med at forkorte et mødereferat, formulere et kundesvar eller prioritere supportsager uden at kende personernes navne, CPR-numre eller bankoplysninger. Juanonymizer hjælper dig med at opdage de oplysninger, der ellers let kommer med, når du kopierer en tekst.
-
-**Din originaltekst bliver på din Mac under scanningen.** Den danske sprogmodel DaCy følger med appen og kører lokalt, også uden internet. Juanonymizer erstatter de personoplysninger, den finder, med markører. Du kan derfor gennemlæse den beskyttede tekst, før du selv kopierer den til ChatGPT, Claude eller en anden tjeneste i skyen. Når du får svar, kan Juanonymizer sætte oplysningerne tilbage på din Mac.
+Et navn midt i et langt referat eller et telefonnummer i en mailsignatur er let at overse. Med ét klik på **Scan tekst** gennemgår den danske sprogmodel DaCy teksten på din Mac. Den genkender blandt andet personnavne ud fra sammenhængen, mens danske regler hjælper med at finde fx telefonnumre og CPR-numre. Originalteksten bliver på din Mac under scanningen, også når du er online. Du ser resultatet, før du selv kopierer det til chatten.
 
 ## Kan jeg bruge appen?
 
@@ -28,16 +26,15 @@ Fortæl mig, om min computer opfylder kravene, uden at hente eller installere ap
 
 ## Fra supportnotat til brugbart svar
 
-1. **Beskyt teksten.** Indsæt dit notat, og vælg **Scan tekst**. I eksemplet bliver Line Holms navn og telefonnummer skjult. Fejlen i kalenderen og fristen fredag kl. 12 bliver stående.
-2. **Gennemlæs forhåndsvisningen.** Kan du stadig genkende nogen, fx på et særligt kaldenavn? Markér kaldenavnet, og klik på **Skjul og husk**. Appen erstatter den valgte forekomst med en markør og husker originalen i denne samtale. Står kaldenavnet flere steder, så markér også de andre forekomster. Vælg **Kopiér beskyttet tekst**, når du er tilfreds.
-3. **Brug din AI-chat.** Indsæt den beskyttede tekst, og bed fx om en kort opgave til en kollega. Bed chatten om at bevare markørerne.
-4. **Gendan svaret.** Kopiér chattens svar, og indsæt det under **Gendan svar** i Juanonymizer. Klik på **Gendan oplysninger**. Nu står der igen, hvem kollegaen skal ringe til og på hvilket nummer. De oplysninger, du selv har skjult, gendannes på samme måde.
+I dette fiktive supportnotat er opgaven at hjælpe en medarbejder med at åbne vagtplanen inden fredag. Nederst i appens vindue kan du se, hvad ét klik på **Scan tekst** har skjult.
 
-<img src="docs/images/beskyt-og-gendan.gif" width="640" alt="Først erstattes Line Holm og telefonnummeret med to markører i et fiktivt supportnotat. Derefter indsættes navn og nummer igen i et kort svar med samme frist.">
+<img src="docs/images/beskyt-og-gendan.gif" width="660" alt="Juanonymizer 0.2.3 skjuler automatisk navn, telefonnummer, mail og CPR-nummer i et supportnotat. Brugeren skjuler også rollen som eneste nattevagt. Det omskrevne svar får navn, telefonnummer og rolle tilbage.">
 
-Billederne viser scanning og gendannelse i 0.2.2. I 0.2.3 finder du også **Skjul og husk** ved forhåndsvisningen.
+1. **Scan og gennemlæs.** Appen skjuler selv Line Holms navn, telefonnummer, mailadresse og CPR-nummer. Problemet med vagtplanen og fristen fredag kl. 12 står stadig i teksten.
+2. **Kopiér til din AI-chat.** Vil du skjule en ekstra detalje, kan du markere den i forhåndsvisningen og vælge **Skjul og husk**. I eksemplet er det “den eneste nattevagt”. Vælg **Kopiér beskyttet tekst**, og bed fx chatten om at skrive en kort opgave til en kollega og bevare markørerne.
+3. **Gendan svaret.** Indsæt chattens svar under **Gendan svar**, og klik på **Gendan oplysninger**. Kollegaen kan nu se, hvem der skal ringes til og på hvilket nummer. Mail og CPR er udeladt i chattens svar og dukker derfor heller ikke op i den gendannede tekst.
 
-[Vis stillbillede af beskyttelsen](docs/images/beskyt-tekst.png) · [Vis stillbillede af gendannelsen](docs/images/gendan-svar.png)
+[Se den automatiske scanning som stillbillede](docs/images/beskyt-tekst.png) · [Se det gendannede svar](docs/images/gendan-svar.png)
 
 Det kaldes **pseudonymisering**, fordi appen kan sætte de oprindelige oplysninger tilbage. Hold appen åben, mens du arbejder. Koblingerne ligger i hukommelsen og slettes, når du vælger **Ny samtale** eller afslutter appen. Gendannelse kræver, at chatten har bevaret markøren. Når du kopierer det gendannede svar, ligger personoplysningerne igen på din udklipsholder.
 
@@ -64,15 +61,27 @@ Giv en agent med lokal adgang til din Mac denne besked:
 
 **DaCy Small** er en dansk sprogmodel fra Kenneth Enevoldsen og bidragyderne til DaCy ved Center for Humanities Computing, Aarhus Universitet. Appen bruger *Named Entity Recognition* (NER), også kaldet navnegenkendelse. Modellen bruger ordene omkring et navn til at vurdere, om det fx er en person, en organisation eller et sted. [DaCy på GitHub](https://github.com/centre-for-humanities-computing/DaCy) · [Modelkort og træningsdata](https://huggingface.co/chcaa/da_dacy_small_trf)
 
-**Vores tilpasning består af danske regler og afprøvning.** Vi brugte seks fiktive hverdagseksempler til at fastlægge, hvad der skulle skjules, og vurderede derefter resultater på 20 nye tekster. Oven på DaCys oprindelige model har vi tilføjet mønstre for bl.a. CPR-numre, e-mailadresser, danske telefonnumre, bankernes registrerings- og kontonumre, ordrenumre, profillinks og koder til nøglebokse. Fx hjælper ordet *reg.nr.* appen med at forstå de fire cifre, der følger. Modellens vægte er uændrede. Dine tekster bruges kun til den lokale scanning og gendannelse. [De seks eksempler](docs/model-selection/calibration.md) · [De danske regler](engine/scan.py) · [Hent den præcise DaCy-model separat](https://huggingface.co/chcaa/da_dacy_small_trf/resolve/17a2ed0d197543c3ce82f67daec4dcd43a48cfc0/da_dacy_small_trf-any-py3-none-any.whl)
+**Juanonymizers tilpasning består af danske regler og afprøvning.** Juanonymizer brugte seks fiktive hverdagseksempler til at fastlægge, hvad der skulle skjules, og lod derefter en bedømmer vurdere resultaterne på 20 nye tekster. Appen supplerer DaCy med mønstre for bl.a. CPR-numre, e-mailadresser, danske telefonnumre, bankernes registrerings- og kontonumre, ordrenumre, profillinks og koder til nøglebokse. Fx hjælper ordet *reg.nr.* appen med at forstå de fire cifre, der følger. Modellens vægte er uændrede. Dine tekster bruges kun til den lokale scanning og gendannelse. [De seks eksempler](docs/model-selection/calibration.md) · [De danske regler](engine/scan.py) · [Hent den præcise DaCy-model separat](https://huggingface.co/chcaa/da_dacy_small_trf/resolve/17a2ed0d197543c3ce82f67daec4dcd43a48cfc0/da_dacy_small_trf-any-py3-none-any.whl)
 
 Juanonymizer er et hjælpemiddel. En beskrivelse som “den eneste nattevagt på afdelingen” kan afsløre en person, selv når navnet er skjult. Brug **Skjul og husk** på hele beskrivelsen, hvis den kan identificere nogen.
 
+### Hvor godt genkender DaCy navne i dansk tekst?
+
+DaCy-udviklerne har målt de tre modeller på samme danske testsæt, DaNE. *Genfundne navne* viser, hvor stor en andel af de annoterede navne modellen fandt og klassificerede korrekt. *F1* tager også højde for fejlagtige markeringer. Testen omfatter blandt andet navne på personer, steder og organisationer.
+
+| DaCy-model (version 0.2.0) | Genfundne navne | F1 (0–100) |
+|---|---:|---:|
+| **Small** (følger med Juanonymizer) | 81,72 % | 82,38 |
+| Medium | 84,59 % | 85,82 |
+| Large | 86,20 % | 87,38 |
+
+Tallene gælder modellernes navnegenkendelse. Juanonymizers regler for fx CPR- og telefonnumre er afprøvet separat i appen. [Modelkort for Small](https://huggingface.co/chcaa/da_dacy_small_trf) · [Medium](https://huggingface.co/chcaa/da_dacy_medium_trf) · [Large](https://huggingface.co/chcaa/da_dacy_large_trf)
+
 ## Sikkerhedstest
 
-0.2.3 bestod kontrol af diskbilledet og appens signatur. Med netværket blokeret testede vi scanning og gendannelse fra DMG’en. Alle 20 referenceeksempler gav de forventede modelmarkeringer. Syv prøver af de danske regler bestod, og ni prøver gav præcis den forventede forhåndsvisning. Det er en kontrol af kendte eksempler. Nye tekster kan stadig give fejl.
+0.2.3 bestod kontrol af diskbilledet og appens signatur. Scanning og gendannelse fra DMG’en bestod også med netværket blokeret. Alle 20 referenceeksempler gav de forventede modelmarkeringer. Syv prøver af de danske regler bestod, og ni prøver gav præcis den forventede forhåndsvisning. Det er en kontrol af kendte eksempler. Nye tekster kan stadig give fejl.
 
-Vi gennemgik 66 sikkerhedsvarsler fra den tidligere beta og opdaterede PyTorch og filelock. Der er fortsat 29 forskellige varsler for det medfølgende Transformers-bibliotek. Med appens faste model fandt vi ingen vej fra tekstfeltet til de berørte funktioner. Du kan tjekke din download mod den offentliggjorte SHA-256. [Testresultater og kontrolsum](SECURITY.md) · [Rapportér en sårbarhed privat](https://github.com/somejuandk/Juanonymizer/security/advisories/new)
+Juanonymizer gennemgik 66 sikkerhedsvarsler fra den tidligere beta og opdaterede PyTorch og filelock. Der er fortsat 29 forskellige varsler for det medfølgende Transformers-bibliotek. Gennemgangen fandt ingen vej fra tekstfeltet til de berørte funktioner med appens faste model. Du kan tjekke din download mod den offentliggjorte SHA-256. [Testresultater og kontrolsum](SECURITY.md) · [Rapportér en sårbarhed privat](https://github.com/somejuandk/Juanonymizer/security/advisories/new)
 
 ## Gratis at bruge og bygge videre på
 
