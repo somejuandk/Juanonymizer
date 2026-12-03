@@ -1,0 +1,76 @@
+{
+  "task": "Lav en kort tjekliste til de frivillige, så det fremgår, hvem der tager imod, hvem der sørger for kaffe, og hvad der skal ske ved ekstra fremmøde.",
+  "original": "Kort referat fra gårsdagens møde: ali saeed tager imod de nye frivillige ved hovedindgangen. louise sørger for kaffe til 18 personer. Hvis der kommer flere end 18, henter Ali ekstra stole, mens Louise bliver ved indgangen.",
+  "key": {
+    "A": "detars",
+    "B": "dacy"
+  },
+  "raw": {
+    "dacy": [
+      [
+        93,
+        99,
+        "MISC",
+        "louise"
+      ],
+      [
+        171,
+        174,
+        "PER",
+        "Ali"
+      ],
+      [
+        194,
+        200,
+        "PER",
+        "Louise"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 34,
+        "end": 43,
+        "score": 0.999760091304779,
+        "category": "PERSON"
+      },
+      {
+        "label": "person",
+        "start": 93,
+        "end": 99,
+        "score": 0.998602569103241,
+        "category": "PERSON"
+      },
+      {
+        "label": "person",
+        "start": 194,
+        "end": 200,
+        "score": 0.99818354845047,
+        "category": "PERSON"
+      },
+      {
+        "label": "person",
+        "start": 171,
+        "end": 174,
+        "score": 0.8637155890464783,
+        "category": "PERSON"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Kort referat fra gårsdagens møde: [PERSON_1] tager imod de nye frivillige ved hovedindgangen. [PERSON_2] sørger for kaffe til 18 personer. Hvis der kommer flere end 18, henter [PERSON_1] ekstra stole, mens [PERSON_2] bliver ved indgangen.",
+    "B": "Kort referat fra gårsdagens møde: ali saeed tager imod de nye frivillige ved hovedindgangen. [MISC_1] sørger for kaffe til 18 personer. Hvis der kommer flere end 18, henter [PERSON_1] ekstra stole, mens [PERSON_2] bliver ved indgangen."
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "A",
+    "paste_as_is": [
+      "A"
+    ],
+    "reason": "It links ali saeed with Ali and louise with Louise, keeps their tasks distinct and leaves the 18-person threshold visible."
+  }
+}

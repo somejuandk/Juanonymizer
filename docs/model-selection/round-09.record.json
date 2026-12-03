@@ -1,0 +1,60 @@
+{
+  "task": "Skriv en kort fejlbeskrivelse til it-support med det, der udløser fejlen, og det, brugeren allerede har prøvet.",
+  "original": "Hej support\n\nNår jeg logger ind som liva.skov, får jeg beskeden »Adgang nægtet«. Min kollega kan åbne den samme rapport. Det begyndte lige efter, at jeg skiftede fra salg til indkøb. Jeg har prøvet både Safari og Chrome.\n\nMvh. Liva",
+  "key": {
+    "A": "dacy",
+    "B": "detars"
+  },
+  "raw": {
+    "dacy": [
+      [
+        65,
+        78,
+        "MISC",
+        "Adgang nægtet"
+      ],
+      [
+        203,
+        209,
+        "ORG",
+        "Safari"
+      ],
+      [
+        227,
+        231,
+        "PER",
+        "Liva"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 36,
+        "end": 45,
+        "score": 0.9459764361381531,
+        "category": "PERSON"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Hej support\n\nNår jeg logger ind som liva.skov, får jeg beskeden »[MISC_1]«. Min kollega kan åbne den samme rapport. Det begyndte lige efter, at jeg skiftede fra salg til indkøb. Jeg har prøvet både [ORGANISATION_1] og Chrome.\n\nMvh. [PERSON_1]",
+    "B": "Hej support\n\nNår jeg logger ind som [PERSON_1], får jeg beskeden »Adgang nægtet«. Min kollega kan åbne den samme rapport. Det begyndte lige efter, at jeg skiftede fra salg til indkøb. Jeg har prøvet både Safari og Chrome.\n\nMvh. Liva"
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "neither",
+    "paste_as_is": [],
+    "preferred_after_edit": "B",
+    "required_edits": [
+      "Label liva.skov as a username.",
+      "Hide Liva in the signature."
+    ],
+    "retain": [
+      "Keep the exact error message Adgang nægtet, Safari and Chrome so support can diagnose the issue."
+    ]
+  }
+}

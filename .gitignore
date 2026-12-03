@@ -1,0 +1,10 @@
+.build/
+dist/
+__pycache__/
+.DS_Store
+.env
+.env.*
+*.p12
+*.pfx
+*.key
+*.pem

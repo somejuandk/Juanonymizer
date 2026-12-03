@@ -1,0 +1,70 @@
+{
+  "task": "Skriv et kort svar, der bekræfter valget af workshop, deltagerantallet og fristen for at sende programmet.",
+  "original": "Hej igen\n\nTak for oplægget. Vi vælger den lille workshop for otte deltagere. Kan du sende programmet senest fredag, så jeg kan dele det med holdet?\n\nVenlig hilsen\nNanna Østergaard\nTeamleder, Englod Analyse\nnanna.oestergaard@example.com",
+  "key": {
+    "A": "dacy",
+    "B": "detars"
+  },
+  "raw": {
+    "dacy": [
+      [
+        163,
+        179,
+        "PER",
+        "Nanna Østergaard"
+      ],
+      [
+        191,
+        205,
+        "ORG",
+        "Englod Analyse"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 163,
+        "end": 179,
+        "score": 0.9997425675392151,
+        "category": "PERSON"
+      },
+      {
+        "label": "email",
+        "start": 206,
+        "end": 235,
+        "score": 0.9999995231628418,
+        "category": "EMAIL"
+      },
+      {
+        "label": "organization",
+        "start": 191,
+        "end": 205,
+        "score": 0.9855377078056335,
+        "category": "COMPANY"
+      },
+      {
+        "label": "sensitive_date",
+        "start": 108,
+        "end": 114,
+        "score": 0.9986611604690552,
+        "category": "DATE"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Hej igen\n\nTak for oplægget. Vi vælger den lille workshop for otte deltagere. Kan du sende programmet senest fredag, så jeg kan dele det med holdet?\n\nVenlig hilsen\n[PERSON_1]\nTeamleder, [ORGANISATION_1]\n[EMAIL_1]",
+    "B": "Hej igen\n\nTak for oplægget. Vi vælger den lille workshop for otte deltagere. Kan du sende programmet senest [DATE_1], så jeg kan dele det med holdet?\n\nVenlig hilsen\n[PERSON_1]\nTeamleder, [COMPANY_1]\n[EMAIL_1]"
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "A",
+    "paste_as_is": [
+      "A"
+    ],
+    "reason": "Friday is important to the task and is not necessarily personal information in this context."
+  }
+}

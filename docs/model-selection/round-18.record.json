@@ -1,0 +1,47 @@
+{
+  "task": "Skriv en kort opgave til webredaktøren, så det er tydeligt, hvad der skal fjernes, og hvad der skal blive på hjemmesiden.",
+  "original": "Hej redaktion\n\nMit navn står stadig på deltagerlisten, selv om jeg meldte afbud. Det gælder siden https://tilmelding.example.org/deltagere/ella-vang-427. Vil I fjerne min profil fra listen? Selve arrangementet skal stadig være synligt.\n\nTak for hjælpen\nElla Vang",
+  "key": {
+    "A": "detars",
+    "B": "dacy"
+  },
+  "raw": {
+    "dacy": [
+      [
+        253,
+        262,
+        "PER",
+        "Ella Vang"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 253,
+        "end": 262,
+        "score": 0.9990752935409546,
+        "category": "PERSON"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Hej redaktion\n\nMit navn står stadig på deltagerlisten, selv om jeg meldte afbud. Det gælder siden https://tilmelding.example.org/deltagere/ella-vang-427. Vil I fjerne min profil fra listen? Selve arrangementet skal stadig være synligt.\n\nTak for hjælpen\n[PERSON_1]",
+    "B": "Hej redaktion\n\nMit navn står stadig på deltagerlisten, selv om jeg meldte afbud. Det gælder siden https://tilmelding.example.org/deltagere/ella-vang-427. Vil I fjerne min profil fra listen? Selve arrangementet skal stadig være synligt.\n\nTak for hjælpen\n[PERSON_1]"
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "neither",
+    "paste_as_is": [],
+    "required_edits": [
+      "Replace the entire profile URL with [PROFILE_URL_1] because it contains Ella’s name and ID."
+    ],
+    "retain": [
+      "Keep Ella hidden in the signature.",
+      "Keep the instruction to leave the event visible."
+    ]
+  }
+}

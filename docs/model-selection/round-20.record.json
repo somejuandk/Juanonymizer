@@ -1,0 +1,82 @@
+{
+  "task": "Skriv en kort instruktion til medlemsservice, så det er tydeligt, hvilket nyhedsbrev der skal afmeldes, og hvad der skal fortsætte.",
+  "original": "Hej medlemsservice\n\nMin datter Liv og jeg får begge jeres nyhedsbrev på den samme mailadresse, siv.holm@example.com. Vil I afmelde nyhedsbrevet for mit medlemsnummer 50381? Livs medlemsnummer er 50318, og hun vil gerne fortsætte. Begge medlemskaber skal stadig være aktive.\n\nHilsen\nSiv Holm",
+  "key": {
+    "A": "dacy",
+    "B": "detars"
+  },
+  "raw": {
+    "dacy": [
+      [
+        31,
+        34,
+        "PER",
+        "Liv"
+      ],
+      [
+        282,
+        290,
+        "PER",
+        "Siv Holm"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 282,
+        "end": 290,
+        "score": 0.9955273270606995,
+        "category": "PERSON"
+      },
+      {
+        "label": "person",
+        "start": 31,
+        "end": 34,
+        "score": 0.9428669214248657,
+        "category": "PERSON"
+      },
+      {
+        "label": "person",
+        "start": 173,
+        "end": 177,
+        "score": 0.7884927988052368,
+        "category": "PERSON"
+      },
+      {
+        "label": "email",
+        "start": 95,
+        "end": 115,
+        "score": 1.0,
+        "category": "EMAIL"
+      },
+      {
+        "label": "government_id",
+        "start": 195,
+        "end": 200,
+        "score": 0.6573972105979919,
+        "category": "GOV_ID"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Hej medlemsservice\n\nMin datter [PERSON_1] og jeg får begge jeres nyhedsbrev på den samme mailadresse, [EMAIL_1]. Vil I afmelde nyhedsbrevet for mit medlemsnummer 50381? Livs medlemsnummer er 50318, og hun vil gerne fortsætte. Begge medlemskaber skal stadig være aktive.\n\nHilsen\n[PERSON_2]",
+    "B": "Hej medlemsservice\n\nMin datter [PERSON_1] og jeg får begge jeres nyhedsbrev på den samme mailadresse, [EMAIL_1]. Vil I afmelde nyhedsbrevet for mit medlemsnummer 50381? [PERSON_2] medlemsnummer er [GOV_ID_1], og hun vil gerne fortsætte. Begge medlemskaber skal stadig være aktive.\n\nHilsen\n[PERSON_3]"
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "neither",
+    "paste_as_is": [],
+    "preferred_after_edit": "B",
+    "required_edits": [
+      "Give the two membership numbers distinct membership-number placeholders.",
+      "Render Livs as [PERSON_1]s, referring to the first mention of Liv."
+    ],
+    "retain": [
+      "Keep Siv and the email hidden."
+    ]
+  }
+}

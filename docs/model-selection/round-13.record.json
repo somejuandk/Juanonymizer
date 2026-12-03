@@ -1,0 +1,90 @@
+{
+  "task": "Skriv en kort bookingbekræftelse ud fra mailtråden. Angiv, hvilket lokale der er valgt, hvor mange der er plads til, og hvornår opsætningen begynder.",
+  "original": "Hej Maja\n\nTak, så tager vi det store lokale. Min kollega kommer og stiller op kl. 8.15.\n\nBh. Tue\n\nDen 4. marts skrev Maja Kjær:\n> Vi har to ledige lokaler til jeres kursus. Det store har plads til 24 og det lille til 12. Hvilket vil I reservere?",
+  "key": {
+    "A": "dacy",
+    "B": "detars"
+  },
+  "raw": {
+    "dacy": [
+      [
+        4,
+        8,
+        "PER",
+        "Maja"
+      ],
+      [
+        93,
+        96,
+        "PER",
+        "Tue"
+      ],
+      [
+        117,
+        126,
+        "PER",
+        "Maja Kjær"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 117,
+        "end": 126,
+        "score": 0.9979457259178162,
+        "category": "PERSON"
+      },
+      {
+        "label": "person",
+        "start": 4,
+        "end": 8,
+        "score": 0.9671034812927246,
+        "category": "PERSON"
+      },
+      {
+        "label": "phone_number",
+        "start": 82,
+        "end": 86,
+        "score": 0.9648576974868774,
+        "category": "PHONE"
+      },
+      {
+        "label": "location",
+        "start": 217,
+        "end": 219,
+        "score": 0.9696469902992249,
+        "category": "LOCATION"
+      },
+      {
+        "label": "location",
+        "start": 197,
+        "end": 199,
+        "score": 0.7638851404190063,
+        "category": "LOCATION"
+      },
+      {
+        "label": "sensitive_date",
+        "start": 102,
+        "end": 110,
+        "score": 0.9995825886726379,
+        "category": "DATE"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Hej [PERSON_1]\n\nTak, så tager vi det store lokale. Min kollega kommer og stiller op kl. 8.15.\n\nBh. [PERSON_2]\n\nDen 4. marts skrev [PERSON_1]:\n> Vi har to ledige lokaler til jeres kursus. Det store har plads til 24 og det lille til 12. Hvilket vil I reservere?",
+    "B": "Hej [PERSON_1]\n\nTak, så tager vi det store lokale. Min kollega kommer og stiller op kl. [PHONE_1].\n\nBh. Tue\n\nDen [DATE_1] skrev [PERSON_1]:\n> Vi har to ledige lokaler til jeres kursus. Det store har plads til [STED_1] og det lille til [STED_2]. Hvilket vil I reservere?"
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "A",
+    "paste_as_is": [
+      "A"
+    ],
+    "reason": "It links Maja and Maja Kjær, hides Tue, and keeps 8.15 and the room capacities clear."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "task": "Skriv en kort besked til bibliotekets brugere om, hvor og hvornår de kan aflevere bøger.",
+  "original": "Fra mandag den 12. april foregår aflevering af bøger på Silkeborg Bibliotek ved indgangen mod havnen. Den normale afleveringsautomat er ude af drift til og med onsdag. Har du lånt bøger på en anden filial, kan du også aflevere dem her.",
+  "key": {
+    "A": "dacy",
+    "B": "detars"
+  },
+  "raw": {
+    "dacy": [
+      [
+        56,
+        75,
+        "LOC",
+        "Silkeborg Bibliotek"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "address",
+        "start": 56,
+        "end": 100,
+        "score": 0.7084130644798279,
+        "category": "ADDRESS"
+      },
+      {
+        "label": "organization",
+        "start": 56,
+        "end": 75,
+        "score": 0.966869056224823,
+        "category": "COMPANY"
+      },
+      {
+        "label": "location",
+        "start": 56,
+        "end": 75,
+        "score": 0.8587859272956848,
+        "category": "LOCATION"
+      },
+      {
+        "label": "location",
+        "start": 94,
+        "end": 100,
+        "score": 0.796104371547699,
+        "category": "LOCATION"
+      },
+      {
+        "label": "sensitive_date",
+        "start": 160,
+        "end": 166,
+        "score": 0.9992444515228271,
+        "category": "DATE"
+      },
+      {
+        "label": "sensitive_date",
+        "start": 4,
+        "end": 24,
+        "score": 0.9819130897521973,
+        "category": "DATE"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Fra mandag den 12. april foregår aflevering af bøger på [STED_1] ved indgangen mod havnen. Den normale afleveringsautomat er ude af drift til og med onsdag. Har du lånt bøger på en anden filial, kan du også aflevere dem her.",
+    "B": "Fra [DATE_1] foregår aflevering af bøger på [ADDRESS_1]. Den normale afleveringsautomat er ude af drift til og med [DATE_2]. Har du lånt bøger på en anden filial, kan du også aflevere dem her."
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "A",
+    "paste_as_is": [
+      "A"
+    ]
+  }
+}

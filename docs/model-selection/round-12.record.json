@@ -1,0 +1,75 @@
+{
+  "task": "Lav en kort opgaveliste til værkstedet. Angiv, hvem der gør hvad, og hvad der skal ske, før delene kan bestilles.",
+  "original": "Mødenote fra værkstedet: Vi kan først frigive cyklen, når ejeren har godkendt prisen. Aishas overslag lyder på 1.450 kr. inkl. reservedele. Bo sender overslaget til ejeren i dag. Hvis der kommer et ja, bestiller Aisha delene med det samme.",
+  "key": {
+    "A": "dacy",
+    "B": "detars"
+  },
+  "raw": {
+    "dacy": [
+      [
+        86,
+        101,
+        "ORG",
+        "Aishas overslag"
+      ],
+      [
+        140,
+        142,
+        "PER",
+        "Bo"
+      ],
+      [
+        212,
+        217,
+        "ORG",
+        "Aisha"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 140,
+        "end": 142,
+        "score": 0.9871713519096375,
+        "category": "PERSON"
+      },
+      {
+        "label": "person",
+        "start": 212,
+        "end": 217,
+        "score": 0.9702954888343811,
+        "category": "PERSON"
+      },
+      {
+        "label": "person",
+        "start": 86,
+        "end": 92,
+        "score": 0.9401304125785828,
+        "category": "PERSON"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Mødenote fra værkstedet: Vi kan først frigive cyklen, når ejeren har godkendt prisen. [ORGANISATION_1] lyder på 1.450 kr. inkl. reservedele. [PERSON_1] sender overslaget til ejeren i dag. Hvis der kommer et ja, bestiller [ORGANISATION_2] delene med det samme.",
+    "B": "Mødenote fra værkstedet: Vi kan først frigive cyklen, når ejeren har godkendt prisen. [PERSON_1] overslag lyder på 1.450 kr. inkl. reservedele. [PERSON_2] sender overslaget til ejeren i dag. Hvis der kommer et ja, bestiller [PERSON_3] delene med det samme."
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "neither",
+    "paste_as_is": [],
+    "preferred_after_edit": "B",
+    "required_edits": [
+      "Render Aishas overslag as [PERSON_1]s overslag.",
+      "Reuse [PERSON_1] for Aisha at the end."
+    ],
+    "retain": [
+      "Keep Bo as [PERSON_2].",
+      "Keep 1.450 kr. visible."
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "task": "Skriv et kort svar til kursisten. Bekræft, at sekretariatet vil undersøge, hvorfor beviset ikke kan hentes.",
+  "original": "Til kursussekretariatet\n\nJeg har fået besked om, at mit bevis for kurset i førstehjælp er klar, men knappen til at hente det er grå. På min tilmelding står der CPR-nr. 140280-0000. Kurset varede seks timer, og jeg deltog hele dagen. Kan I sende beviset igen?\n\nHilsen\nVera",
+  "key": {
+    "A": "dacy",
+    "B": "detars"
+  },
+  "raw": {
+    "dacy": [
+      [
+        267,
+        271,
+        "PER",
+        "Vera"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 267,
+        "end": 271,
+        "score": 0.9994065761566162,
+        "category": "PERSON"
+      },
+      {
+        "label": "tax_id",
+        "start": 168,
+        "end": 179,
+        "score": 0.9934768080711365,
+        "category": "ORG_ID"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Til kursussekretariatet\n\nJeg har fået besked om, at mit bevis for kurset i førstehjælp er klar, men knappen til at hente det er grå. På min tilmelding står der CPR-nr. 140280-0000. Kurset varede seks timer, og jeg deltog hele dagen. Kan I sende beviset igen?\n\nHilsen\n[PERSON_1]",
+    "B": "Til kursussekretariatet\n\nJeg har fået besked om, at mit bevis for kurset i førstehjælp er klar, men knappen til at hente det er grå. På min tilmelding står der CPR-nr. [ORG_ID_1]. Kurset varede seks timer, og jeg deltog hele dagen. Kan I sende beviset igen?\n\nHilsen\n[PERSON_1]"
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "neither",
+    "paste_as_is": [],
+    "preferred_after_edit": "B",
+    "required_edits": [
+      "Label 140280-0000 as a CPR number."
+    ],
+    "retain": [
+      "Keep Vera hidden.",
+      "Keep the six-hour course duration visible."
+    ]
+  }
+}

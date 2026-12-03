@@ -1,0 +1,10 @@
+Juanonymizer
+Copyright 2026 Juanonymizer contributors. Project code and documentation are available under the Apache License, Version 2.0 (LICENSE).
+
+DaCy Small 0.2.0, Kenneth Enevoldsen / Centre for Humanities Computing, Aarhus University.
+https://huggingface.co/chcaa/da_dacy_small_trf/tree/17a2ed0d197543c3ce82f67daec4dcd43a48cfc0
+Model package license: Apache-2.0. Original weights distributed unchanged. Juanonymizer runs the transformer and NER components and applies separate Danish masking rules.
+The model builds on electra-small-nordic by Jón Friðrik Daðason, licensed under CC BY 4.0, https://huggingface.co/jonfd/electra-small-nordic and https://creativecommons.org/licenses/by/4.0/.
+Model training sources, contributors and the original model card are included in the da_dacy_small_trf package (meta.json and README.md).
+
+The bundled CPython distribution, spaCy, PyTorch, NumPy and their dependencies retain their respective licenses. See Licenses/Python and Runtime/lib/python3.10/site-packages in the application resources for original package notices and licenses.

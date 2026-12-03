@@ -1,0 +1,62 @@
+{
+  "task": "Skriv en kort opsummering til lønkontoret om, hvad medarbejderen ønsker undersøgt, og hvilket bilag lønkontoret allerede har.",
+  "original": "Besked til lønkontoret: Min lønseddel viser 28 timer, men jeg arbejdede 32 timer i uge 39. Mit medarbejdernummer er 62184. Jeg har allerede sendt vagtplanen til jer. Vil I tjekke de fire timer inden næste lønkørsel?\n\nHilsen\nEmil Nørby",
+  "key": {
+    "A": "dacy",
+    "B": "detars"
+  },
+  "raw": {
+    "dacy": [
+      [
+        224,
+        234,
+        "PER",
+        "Emil Nørby"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 224,
+        "end": 234,
+        "score": 0.9999071359634399,
+        "category": "PERSON"
+      },
+      {
+        "label": "government_id",
+        "start": 116,
+        "end": 121,
+        "score": 0.9891276955604553,
+        "category": "GOV_ID"
+      },
+      {
+        "label": "sensitive_date",
+        "start": 83,
+        "end": 89,
+        "score": 0.9663479924201965,
+        "category": "DATE"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Besked til lønkontoret: Min lønseddel viser 28 timer, men jeg arbejdede 32 timer i uge 39. Mit medarbejdernummer er 62184. Jeg har allerede sendt vagtplanen til jer. Vil I tjekke de fire timer inden næste lønkørsel?\n\nHilsen\n[PERSON_1]",
+    "B": "Besked til lønkontoret: Min lønseddel viser 28 timer, men jeg arbejdede 32 timer i [DATE_1]. Mit medarbejdernummer er [GOV_ID_1]. Jeg har allerede sendt vagtplanen til jer. Vil I tjekke de fire timer inden næste lønkørsel?\n\nHilsen\n[PERSON_1]"
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "neither",
+    "paste_as_is": [],
+    "preferred_after_edit": "B",
+    "required_edits": [
+      "Restore uge 39.",
+      "Mask 62184 with an employee-number placeholder."
+    ],
+    "retain": [
+      "Keep 28 and 32 hours visible so the discrepancy is clear."
+    ]
+  }
+}

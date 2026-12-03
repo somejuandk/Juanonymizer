@@ -1,0 +1,62 @@
+{
+  "task": "Skriv en kort besked til kørselskontoret om ændringen. Medtag de praktiske oplysninger, som chaufføren skal bruge.",
+  "original": "Jeg har bestilt afhentning af en vaskemaskine på ordre 70631. I har den gamle adresse i systemet. Den skal hentes hos Freja Møller på Kløvervænget 14B, 3. tv., 4700 Næstved. Porten er åben mellem kl. 9 og 11, og der er elevator. Kan I bekræfte, at chaufføren har fået besked?",
+  "key": {
+    "A": "dacy",
+    "B": "detars"
+  },
+  "raw": {
+    "dacy": [
+      [
+        118,
+        130,
+        "ORG",
+        "Freja Møller"
+      ],
+      [
+        134,
+        146,
+        "LOC",
+        "Kløvervænget"
+      ],
+      [
+        160,
+        172,
+        "MISC",
+        "4700 Næstved"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 118,
+        "end": 130,
+        "score": 0.9994840621948242,
+        "category": "PERSON"
+      },
+      {
+        "label": "address",
+        "start": 134,
+        "end": 172,
+        "score": 0.9996781349182129,
+        "category": "ADDRESS"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Jeg har bestilt afhentning af en vaskemaskine på ordre 70631. I har den gamle adresse i systemet. Den skal hentes hos [ORGANISATION_1] på [STED_1] 14B, 3. tv., [MISC_1]. Porten er åben mellem kl. 9 og 11, og der er elevator. Kan I bekræfte, at chaufføren har fået besked?",
+    "B": "Jeg har bestilt afhentning af en vaskemaskine på ordre 70631. I har den gamle adresse i systemet. Den skal hentes hos [PERSON_1] på [ADDRESS_1]. Porten er åben mellem kl. 9 og 11, og der er elevator. Kan I bekræfte, at chaufføren har fået besked?"
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "neither",
+    "paste_as_is": [],
+    "preferred_after_edit": "B",
+    "required_edit": "Mask 70631 as an order number.",
+    "reason": "B hides the full address and correctly identifies Freja. Keep the 9–11 window and the elevator detail."
+  }
+}

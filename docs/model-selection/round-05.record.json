@@ -1,0 +1,71 @@
+{
+  "task": "Skriv et kort svar fra bogholderiet, der bekræfter modtagelsen og præciserer, hvilken betaling kunden ønsker tilbageført.",
+  "original": "Hej bogholderi\n\nJeg kom til at betale faktura 58374 to gange den 6. maj. Begge betalinger var på 875 kr. Kan I tilbageføre den ene til reg.nr. 0000, konto 0000198274? Den anden betaling skal blive stående.\n\nVenlig hilsen\nIda Winther",
+  "key": {
+    "A": "dacy",
+    "B": "detars"
+  },
+  "raw": {
+    "dacy": [
+      [
+        221,
+        232,
+        "PER",
+        "Ida Winther"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 221,
+        "end": 232,
+        "score": 0.9999575614929199,
+        "category": "PERSON"
+      },
+      {
+        "label": "government_id",
+        "start": 143,
+        "end": 147,
+        "score": 0.7656512260437012,
+        "category": "GOV_ID"
+      },
+      {
+        "label": "bank_account",
+        "start": 155,
+        "end": 165,
+        "score": 0.9539495706558228,
+        "category": "BANK_ACCOUNT"
+      },
+      {
+        "label": "sensitive_date",
+        "start": 65,
+        "end": 71,
+        "score": 0.9999685287475586,
+        "category": "DATE"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Hej bogholderi\n\nJeg kom til at betale faktura 58374 to gange den 6. maj. Begge betalinger var på 875 kr. Kan I tilbageføre den ene til reg.nr. 0000, konto 0000198274? Den anden betaling skal blive stående.\n\nVenlig hilsen\n[PERSON_1]",
+    "B": "Hej bogholderi\n\nJeg kom til at betale faktura 58374 to gange den [DATE_1]. Begge betalinger var på 875 kr. Kan I tilbageføre den ene til reg.nr. [GOV_ID_1], konto [BANK_ACCOUNT_1]? Den anden betaling skal blive stående.\n\nVenlig hilsen\n[PERSON_1]"
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "neither",
+    "paste_as_is": [],
+    "preferred_after_edit": "B",
+    "required_edits": [
+      "Mask 58374 as an invoice number.",
+      "Restore the date 6. maj.",
+      "Label 0000 as a bank registration number."
+    ],
+    "retain": [
+      "Keep the amount 875 kr. visible.",
+      "Keep the account number hidden."
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "task": "Skriv en kort overlevering til receptionen, så en kollega kan følge op på aftalen.",
+  "original": "Telefonnotat: Søren Birk har fået en tid til genoptræning på tirsdag kl. 13. Han kan først komme efter kl. 15, fordi han henter sin datter i skole. Klinikken har lovet at ringe tilbage på 00 24 68 10 inden mandag kl. 12.",
+  "key": {
+    "A": "dacy",
+    "B": "detars"
+  },
+  "raw": {
+    "dacy": [
+      [
+        14,
+        24,
+        "PER",
+        "Søren Birk"
+      ]
+    ],
+    "detars": [
+      {
+        "label": "person",
+        "start": 14,
+        "end": 24,
+        "score": 0.9996101260185242,
+        "category": "PERSON"
+      },
+      {
+        "label": "phone_number",
+        "start": 188,
+        "end": 199,
+        "score": 0.9999984502792358,
+        "category": "PHONE"
+      },
+      {
+        "label": "sensitive_date",
+        "start": 206,
+        "end": 219,
+        "score": 0.9928365349769592,
+        "category": "DATE"
+      },
+      {
+        "label": "sensitive_date",
+        "start": 61,
+        "end": 75,
+        "score": 0.9139638543128967,
+        "category": "DATE"
+      }
+    ]
+  },
+  "outputs": {
+    "A": "Telefonnotat: [PERSON_1] har fået en tid til genoptræning på tirsdag kl. 13. Han kan først komme efter kl. 15, fordi han henter sin datter i skole. Klinikken har lovet at ringe tilbage på 00 24 68 10 inden mandag kl. 12.",
+    "B": "Telefonnotat: [PERSON_1] har fået en tid til genoptræning på [DATE_1]. Han kan først komme efter kl. 15, fordi han henter sin datter i skole. Klinikken har lovet at ringe tilbage på [PHONE_1] inden [DATE_2]."
+  },
+  "versions": {
+    "dacy": "chcaa/da_dacy_small_trf 0.2.0; transformer and ner",
+    "detars": "3.1 rt6 revision 121f3ecb91f7a9ced30a8b397583af5377605795, stock Engine.detect_spans, 1.2.2 Mac runtime"
+  },
+  "rules": "Whole email takes precedence, then longest nonoverlapping span. Map entity labels to common Danish placeholders; identical text shares a placeholder by type; link a detected first name to a unique detected full name in this input.",
+  "verdict": {
+    "choice": "neither",
+    "paste_as_is": [],
+    "preferred_after_edit": "B",
+    "required_edits": [
+      "Restore tirsdag kl. 13.",
+      "Restore the callback deadline mandag kl. 12."
+    ],
+    "retain": [
+      "Keep efter kl. 15 visible."
+    ]
+  }
+}
