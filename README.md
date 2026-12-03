@@ -10,7 +10,19 @@
 
 En chat kan sagtens hjælpe dig med at forkorte et mødereferat, formulere et kundesvar eller prioritere supportsager uden at kende personernes navne, CPR-numre eller bankoplysninger. Juanonymizer hjælper dig med at opdage de oplysninger, der ellers let kommer med, når du kopierer en tekst.
 
-Appen scanner på din Mac med den danske sprogmodel DaCy og erstatter fundene med markører. Du ser præcis, hvad du er ved at kopiere. Modellen følger med appen og virker offline fra første start.
+**Din originaltekst bliver på din Mac under scanningen.** Den danske sprogmodel DaCy følger med appen og kører lokalt, også uden internet. Juanonymizer erstatter de personoplysninger, den finder, med markører. Du kan derfor gennemlæse den beskyttede tekst, før du selv kopierer den til ChatGPT, Claude eller en anden tjeneste i skyen. Når du får svar, kan Juanonymizer sætte oplysningerne tilbage på din Mac.
+
+## Kan jeg bruge appen?
+
+Du skal bruge en **Mac med Apple-chip (M1 eller nyere) og macOS 15 eller nyere**. Er du i tvivl, kan du kopiere spørgsmålet her til din agent, før du henter appen.
+
+```text
+Kan jeg bruge Juanonymizer på min computer?
+Læs systemkravene på https://github.com/somejuandk/Juanonymizer.
+Har du adgang til min Mac, så tjek chip og macOS-version.
+Ellers bed mig om de to oplysninger fra  → Om denne Mac.
+Fortæl mig, om min computer opfylder kravene, uden at hente eller installere appen.
+```
 
 **[Hent Juanonymizer 0.2.2 til Mac (.dmg · 369 MiB)](https://github.com/somejuandk/Juanonymizer/releases/download/v0.2.2/Juanonymizer-0.2.2-arm64-local.dmg)** · [Installation](#installation) · [Sikkerhedstest](#sikkerhedstest)
 
@@ -28,7 +40,7 @@ Det kaldes **pseudonymisering**, fordi appen kan sætte de oprindelige oplysning
 
 ## Installation
 
-Du skal bruge **en Mac med Apple-chip (M1 eller nyere) og macOS 15 eller nyere**. Betaen er afprøvet på én 14″ MacBook Pro med M4 og macOS 15.3.1.
+Betaen er afprøvet på én 14″ MacBook Pro med M4 og macOS 15.3.1.
 
 1. Hent DMG-filen øverst på siden. Åbn den, og træk **Juanonymizer** over på mappen **Programmer**.
 2. Åbn **Juanonymizer** fra **Programmer**. DaCy og alt andet, appen skal bruge, er allerede installeret.
