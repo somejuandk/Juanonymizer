@@ -8,11 +8,15 @@
 
 **Skjul personoplysninger i din tekst ved hjælp af en lokal dansk sprogmodel, før du sender den til ChatGPT, Claude eller en anden AI-chat. Gendan personoplysninger i svaret, når du skal bruge det igen.**
 
+**[Hent Juanonymizer 0.2.3 til Mac (.dmg · 369 MiB)](https://github.com/somejuandk/Juanonymizer/releases/download/v0.2.3/Juanonymizer-0.2.3-arm64-local.dmg)** · [Installation](#installation) · [Sikkerhedstest](#sikkerhedstest)
+
+Du skal bruge en **Mac med Apple-chip (M1 eller nyere) og macOS 15 eller nyere**.
+
 Et navn midt i et langt referat eller et telefonnummer i en mailsignatur er let at overse. Med ét klik på **Scan tekst** gennemgår den danske sprogmodel DaCy teksten på din Mac. Den genkender blandt andet personnavne ud fra sammenhængen, mens danske regler hjælper med at finde fx telefonnumre og CPR-numre. Originalteksten bliver på din Mac under scanningen, også når du er online. Du ser resultatet, før du selv kopierer det til chatten.
 
 ## Kan jeg bruge appen?
 
-Du skal bruge en **Mac med Apple-chip (M1 eller nyere) og macOS 15 eller nyere**. Er du i tvivl, kan du kopiere spørgsmålet her til din agent, før du henter appen.
+Er du i tvivl om din Mac, kan du kopiere spørgsmålet her til din agent, før du henter appen.
 
 ```text
 Kan jeg bruge Juanonymizer på min computer?
@@ -21,8 +25,6 @@ Har du adgang til min Mac, så tjek chip og macOS-version.
 Ellers bed mig om de to oplysninger fra  → Om denne Mac.
 Fortæl mig, om min computer opfylder kravene, uden at hente eller installere appen.
 ```
-
-**[Hent Juanonymizer 0.2.3 til Mac (.dmg · 369 MiB)](https://github.com/somejuandk/Juanonymizer/releases/download/v0.2.3/Juanonymizer-0.2.3-arm64-local.dmg)** · [Installation](#installation) · [Sikkerhedstest](#sikkerhedstest)
 
 ## Fra supportnotat til brugbart svar
 
@@ -42,7 +44,7 @@ Det kaldes **pseudonymisering**, fordi appen kan sætte de oprindelige oplysning
 
 Betaen er afprøvet på én 14″ MacBook Pro med M4 og macOS 15.3.1.
 
-1. Hent DMG-filen øverst på siden. Åbn den, og træk **Juanonymizer** over på mappen **Programmer**.
+1. [Hent DMG-filen](https://github.com/somejuandk/Juanonymizer/releases/download/v0.2.3/Juanonymizer-0.2.3-arm64-local.dmg). Åbn den, og træk **Juanonymizer** over på mappen **Programmer**.
 2. Åbn **Juanonymizer** fra **Programmer**. DaCy og alt andet, appen skal bruge, er allerede installeret.
 3. Vælg **Scan tekst** på den fiktive tekst i vinduet for at prøve appen. Du kan derefter indsætte din egen tekst på op til 4.000 tegn.
 
