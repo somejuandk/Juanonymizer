@@ -1,8 +1,16 @@
-# Sikkerhed i beta 0.2.1
+# Sikkerhed i Mac-betaen
 
 Rapportér en mulig sårbarhed privat via GitHubs **Report a vulnerability**. Brug fiktive data, hvis du vil vise et eksempel. [Privat rapportering](https://github.com/somejuandk/Juanonymizer/security/advisories/new)
 
-## Kontrollér din download
+## Beta 0.2.2
+
+De 66 varsler fra 0.2.1 er gennemgået mod appens tekstfelt og den pakkede model. DaCy kaldte faktisk `torch.load` ved hver modelstart. 0.2.1 brugte almindelig pickle til de indbyggede vægte. Vi fandt ingen vej fra den indsatte tekst til valg af model, filsti eller checkpoint. 0.2.2 bruger PyTorch 2.15.0, og et kaldspor fra DMG’en bekræftede, at den begrænsede vægtindlæser behandler det samme checkpoint. Filelock er opdateret til 4.3.2 og Python til 3.11.18.
+
+Et nyt opslag for de fastlåste Python-pakker gav 29 forskellige varsler, alle for `transformers 4.30.2`. Vi fandt ingen vej fra brugerens tekst til de berørte funktioner. Den pakkede DaCy-model bruger ELECTRA på CPU med en fast tokenizer. AutoConfig læser en lokal konfiguration, som mangler feltet `configuration_files`. Appen understøtter hverken træning, billeder, valg af andre modeller eller eksport af tokenizere. Vurderingen skal gentages, hvis de funktioner eller den medfølgende model ændres.
+
+Fra det skrivebeskyttede diskbillede bestod kandidaten signaturkontrol, kontrol af pakkeversioner og de samme scanninger, gendannelser, 20 modelprøver og syv feltprøver med netværket blokeret. Den oprindelige 0.2.1-fil ligger fortsat i kladde. Den distribuerede 0.2.2-DMG er ad hoc-signeret og har SHA-256 `57c9ba1226efc686e171c33381e0daaa859c24f730bd8f7917134e58cddb9b05`.
+
+## Den oprindelige kladde 0.2.1
 
 Den officielle udgivelseskanal er [somejuandk/Juanonymizer på GitHub Releases](https://github.com/somejuandk/Juanonymizer/releases). Den kontrollerede fil hedder `Juanonymizer-0.2.1-arm64-local.dmg`. Dens SHA-256 er:
 
@@ -16,7 +24,7 @@ Du kan beregne værdien med `shasum -a 256` efterfulgt af filens sti. En matchen
 
 - Det skrivebeskyttede diskbillede bestod integritetskontrol. Appen bestod streng kontrol af den indlejrede signatur med `codesign --verify --deep --strict`.
 - Fra diskbilledet bestod appen sin prøve for lokal scanning og gendannelse, 20 sammenligninger med tidligere modelresultater og syv prøver af danske felter.
-- En kontrol af de 46 fastlåste Python-pakker med `pip-audit` den 3. december 2026 fandt **66 forskellige rådgivnings-id’er** fordelt på `torch 2.5.1` (20), `transformers 4.30.2` (29) og `filelock 4.1.0` (17). Flere fund vedrører indlæsning af fremmede modeller eller filhåndtering. Det er stadig uafklaret, om alle fund er uden betydning for appens brug. Kontrollen dækker de registrerede Python-pakker. Den certificerer hverken appen, selve Python-fortolkeren eller dens øvrige native biblioteker.
+- En kontrol af de 46 fastlåste Python-pakker med `pip-audit` den 3. december 2026 fandt **66 forskellige rådgivnings-id’er** fordelt på `torch 2.5.1` (20), `transformers 4.30.2` (29) og `filelock 4.1.0` (17). Kontrollen dækker de registrerede Python-pakker. Den efterfølgende gennemgang af deres betydning for tekstfeltet er beskrevet ovenfor.
 
 ## Hvilke data behandler appen?
 

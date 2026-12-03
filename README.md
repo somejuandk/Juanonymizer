@@ -1,69 +1,68 @@
 # Juanonymizer
 
-**Skjul personoplysninger, før du sender dansk tekst til ChatGPT eller en anden AI-chat. Sæt dem tilbage i svaret på din Mac.**
+![Platform: macOS 15+ på Apple Silicon](https://img.shields.io/badge/macOS_15%2B-Apple_Silicon-30343B)
+![Brugerflade: SwiftUI](https://img.shields.io/badge/brugerflade-SwiftUI-C55232)
+[![Dansk model: DaCy Small](https://img.shields.io/badge/dansk_model-DaCy_Small-346557)](https://github.com/centre-for-humanities-computing/DaCy)
+[![Kodelicens: Apache 2.0](https://img.shields.io/badge/licens-Apache_2.0-325D82)](LICENSE)
+[![GitHub-stjerner](https://img.shields.io/github/stars/somejuandk/Juanonymizer?style=flat&label=Stjerner)](https://github.com/somejuandk/Juanonymizer)
 
-Har du en mail, du gerne vil have hjælp til at besvare? Juanonymizer kan erstatte kundens navn, telefonnummer og mailadresse med markører som `[PERSON_…]`. Du kan stadig bede om et venligt svar med en frist på fredag. Når du får svaret tilbage, kan appen sætte kundens oplysninger ind igen.
+**Skjul personoplysninger i din tekst, før du sender den til ChatGPT, Claude eller en anden AI-chat. Gendan dem i svaret, når du skal bruge det.**
 
-**[Se betaudgivelser til Mac](https://github.com/somejuandk/Juanonymizer/releases)** · [Sådan installerer du](#installation) · [Hjælp fra en agent](#installation-med-en-agent)
+En chat kan sagtens hjælpe dig med at forkorte et mødereferat, formulere et kundesvar eller prioritere supportsager uden at kende personernes navne, CPR-numre eller bankoplysninger. Juanonymizer hjælper dig med at opdage de oplysninger, der ellers let kommer med, når du kopierer en tekst.
 
-<img src="docs/images/beskyt-tekst.png" width="590" alt="En fiktiv mail før og efter scanning. Navne, telefon og mailadresse er skjult, mens fredag kl. 12 stadig er synlig.">
+Appen scanner på din Mac med den danske sprogmodel DaCy og erstatter fundene med markører. Du ser præcis, hvad du er ved at kopiere. Modellen følger med appen og virker offline fra første start.
 
-*Den indbyggede eksempelmail. Skærmbilledet er fra 0.2.0. I 0.2.1 har teksten, der kopieres, fået sin egen ramme.*
+**[Hent Juanonymizer 0.2.2 til Mac (.dmg · 369 MiB)](https://github.com/somejuandk/Juanonymizer/releases/download/v0.2.2/Juanonymizer-0.2.2-arm64-local.dmg)** · [Installation](#installation) · [Sikkerhedstest](#sikkerhedstest)
 
-## Prøv med en mail
+## Fra supportnotat til brugbart svar
 
-1. **Beskyt.** Indsæt mailen i Juanonymizer, og vælg **Scan tekst**. Se efter personoplysninger i forhåndsvisningen. Appen kan fx overse et navn i et profillink. Hvis noget slipper igennem, kan du fjerne det i originalfeltet og scanne igen.
-2. **Brug din chat.** Klik på **Kopiér beskyttet tekst**, og indsæt den i din AI-chat. Bed fx om et kort svar, og bed chatten bevare markørerne.
-3. **Gendan.** Kopiér chattens svar. Vælg **Gendan svar** i Juanonymizer, indsæt svaret, og klik på **Gendan oplysninger**. Gennemlæs svaret, før du kopierer det til din mail.
+1. **Beskyt teksten.** Indsæt dit notat, og vælg **Scan tekst**. I eksemplet bliver Line Holms navn og telefonnummer skjult. Fejlen i kalenderen og fristen fredag kl. 12 bliver stående. Gennemlæs feltet **Forhåndsvisning**, og vælg **Kopiér beskyttet tekst**.
+2. **Brug din AI-chat.** Indsæt den beskyttede tekst, og bed fx om en kort opgave til en kollega. Bed chatten om at bevare markørerne.
+3. **Gendan svaret.** Kopiér chattens svar, og indsæt det under **Gendan svar** i Juanonymizer. Klik på **Gendan oplysninger**. Nu står der igen, hvem kollegaen skal ringe til og på hvilket nummer.
 
-Appen scanner op til 4.000 tegn ad gangen. Du vælger selv, hvad du indsætter og kopierer. Din normale ⌘V fungerer som altid.
+<img src="docs/images/beskyt-og-gendan.gif" width="640" alt="Først erstattes Line Holm og telefonnummeret med to markører i et fiktivt supportnotat. Derefter indsættes navn og nummer igen i et kort svar med samme frist.">
 
-### Hvor bliver oplysningerne af?
+[Vis stillbillede af beskyttelsen](docs/images/beskyt-tekst.png) · [Vis stillbillede af gendannelsen](docs/images/gendan-svar.png)
 
-Scanning og gendannelse kører lokalt, også offline. Appen holder forbindelsen mellem hver markør og dens original i hukommelsen. Hold appen åben, indtil du har gendannet svaret. **Ny samtale** og afslutning af appen sletter forbindelsen. En ændret eller ukendt markør bliver stående. Når du kopierer det gendannede svar, indeholder udklipsholderen igen personoplysninger.
-
-Det kaldes *pseudonymisering*. Teksten kan stadig identificere en person gennem sammenhængen, fx hvis den beskriver den eneste nattevagt på en bestemt afdeling. Du vælger, hvad der er nødvendigt at dele.
+Det kaldes **pseudonymisering**, fordi appen kan sætte de oprindelige oplysninger tilbage. Hold appen åben, mens du arbejder. Koblingerne ligger i hukommelsen og slettes, når du vælger **Ny samtale** eller afslutter appen. Gendannelse kræver, at chatten har bevaret markøren. Når du kopierer det gendannede svar, ligger personoplysningerne igen på din udklipsholder.
 
 ## Installation
 
-**Bygget til** Apple Silicon (M1 eller nyere) med macOS 15 eller nyere. **Afprøvet på** én 14″ MacBook Pro med M4 (2024, Mac16,1) og macOS 15.3.1. Andre Apple Silicon-modeller er endnu ikke afprøvet. Der findes i øjeblikket kun en macOS-arm64-udgave.
+Du skal bruge **en Mac med Apple-chip (M1 eller nyere) og macOS 15 eller nyere**. Betaen er afprøvet på én 14″ MacBook Pro med M4 og macOS 15.3.1.
 
-1. Åbn **Releases** ovenfor. Vælg betaen, og hent filen med endelsen **.dmg** under **Assets**. Model og runtime følger med.
-2. Åbn filen, træk **Juanonymizer** over på **Programmer**, og åbn appen derfra.
-3. Prøv den fiktive mail, der allerede står i vinduet. Du behøver hverken en konto, en API-nøgle eller Python.
+1. Hent DMG-filen øverst på siden. Åbn den, og træk **Juanonymizer** over på mappen **Programmer**.
+2. Åbn **Juanonymizer** fra **Programmer**. DaCy og alt andet, appen skal bruge, er allerede installeret.
+3. Vælg **Scan tekst** på den fiktive tekst i vinduet for at prøve appen. Du kan derefter indsætte din egen tekst på op til 4.000 tegn.
 
-**Ved første åbning.** Beta 0.2.1 er lokalt signeret og mangler Apples notarbekræftelse. Hvis macOS siger, at udvikleren ikke kan bekræftes, og du har hentet betaen fra dette repo og stoler på den, kan du efter første åbningsforsøg vælge **Systemindstillinger → Anonymitet & sikkerhed → Åbn alligevel**. Hvis macOS melder om skadelig software eller en beskadiget app, skal du afbryde installationen. På en arbejds-Mac kan din it-afdeling styre adgangen. [Apples vejledning](https://support.apple.com/da-dk/102445)
+**Hvis macOS ikke kan bekræfte udvikleren:** Betaen er lokalt signeret og mangler Apples notarbekræftelse. Hvis du har hentet den fra dette repo og stoler på den, så prøv først at åbne appen. Gå derefter til **Systemindstillinger → Anonymitet & sikkerhed → Åbn alligevel**, og bekræft med **Åbn**. Hvis macOS melder om skadelig software eller en beskadiget fil, skal du afbryde installationen. [Apples vejledning](https://support.apple.com/da-dk/102445)
 
-**Om betaens sikkerhed.** Tre medfølgende Python-biblioteker har kendte sikkerhedsadvarsler. Appen bruger en fast model og tager almindelig tekst som input. Betydningen af alle fund for netop denne app er endnu ikke afklaret. [Sikkerhedstjek og filens SHA-256](SECURITY.md)
+<details>
+<summary>Installér med hjælp fra en agent</summary>
 
-### Installation med en agent
+Giv en agent med lokal adgang til din Mac denne besked:
 
-Du kan give en agent med lokal adgang til din Mac følgende besked:
+> Hjælp mig med at installere Juanonymizer fra https://github.com/somejuandk/Juanonymizer. Tjek min chip og macOS-version, hent 0.2.2-betaens DMG fra repoets udgivelser, og sammenlign dens SHA-256 med SECURITY.md. Installér den i Programmer, lad mig selv godkende en eventuel macOS-advarsel, og vis mig beskyttelse og gendannelse med et fiktivt eksempel.
 
-> Hjælp mig med at installere Juanonymizer fra https://github.com/somejuandk/Juanonymizer. Tjek min chip og macOS-version, og læs README og SECURITY.md. Find den officielle 0.2.1-beta under Releases. Hvis DMG’en er udgivet, så hent den, sammenlign dens SHA-256 med den i SECURITY.md og installér den i Programmer. Lad mig selv godkende en eventuel macOS-advarsel. Slut med at vise mig, hvordan jeg beskytter og gendanner den fiktive eksempelmail.
+</details>
 
-## Hvorfor DaCy Small?
+## Hvad finder DaCy?
 
-DaCy Small er en dansk sprogmodel fra Center for Humanities Computing ved Aarhus Universitet. Juanonymizer bruger modellens navnegenkendelse til at foreslå personer, organisationer og steder. Danske mønstre supplerer modellen for bl.a. CPR, mail, telefon, bankoplysninger og koder til nøglebokse. [Modellens beskrivelse og træningsdata](https://huggingface.co/chcaa/da_dacy_small_trf)
+**DaCy Small** er en dansk sprogmodel fra Kenneth Enevoldsen og bidragyderne til DaCy ved Center for Humanities Computing, Aarhus Universitet. Appen bruger *Named Entity Recognition* (NER), også kaldet navnegenkendelse. Modellen bruger ordene omkring et navn til at vurdere, om det fx er en person, en organisation eller et sted. [DaCy på GitHub](https://github.com/centre-for-humanities-computing/DaCy) · [Modelkort og træningsdata](https://huggingface.co/chcaa/da_dacy_small_trf)
 
-Vi sammenlignede DaCy Small med DeTars på **20 fiktive danske hverdagstekster**. Én person vurderede resultaterne blindt efter seks separate kalibreringseksempler. Begge modeller fik samme efterbehandling. Betaens ekstra danske regler kom først bagefter.
+**Vores tilpasning består af danske regler og afprøvning.** Vi brugte seks fiktive hverdagseksempler til at fastlægge, hvad der skulle skjules, og vurderede derefter resultater på 20 nye tekster. Oven på DaCys oprindelige model har vi tilføjet mønstre for bl.a. CPR-numre, e-mailadresser, danske telefonnumre, bankernes registrerings- og kontonumre og koder til nøglebokse. Fx hjælper ordet *reg.nr.* appen med at forstå de fire cifre, der følger. Modellens vægte er uændrede. Dine tekster bruges kun til den lokale scanning og gendannelse. [De seks eksempler](docs/model-selection/calibration.md) · [De danske regler](engine/scan.py) · [Hent den præcise DaCy-model separat](https://huggingface.co/chcaa/da_dacy_small_trf/resolve/17a2ed0d197543c3ce82f67daec4dcd43a48cfc0/da_dacy_small_trf-any-py3-none-any.whl)
 
-| Måling | DaCy Small 0.2.0 | DeTars 3.1 |
-|---|---:|---:|
-| Entydigt foretrukket, også når rettelser var nødvendige | 6 af 20 | 12 af 20 |
-| Godkendt som vist, inklusive delt godkendelse | 6 af 20 | 3 af 20 |
-| Modelfiler på disk, uden runtime | 113 MB | 866 MB |
-| Første detektion fra processtart | 3,05 s | 2,48 s |
-| Median med modellen indlæst | 8,5 ms | 158,2 ms |
+Juanonymizer er et hjælpemiddel. Et navn i et profillink kan slippe igennem, og en beskrivelse som “den eneste nattevagt på afdelingen” kan afsløre en person i sig selv. Tjek forhåndsvisningen. Hvis du ser noget, du vil holde privat, kan du ændre originalteksten og scanne igen.
 
-DeTars fangede flere følsomme numre. I 12 af de 20 runder krævede begge svar rettelser. Vi valgte DaCy til open source-udgaven, fordi vi kan distribuere den afprøvede motor og model sammen med appen, og fordi modellen fylder mindre. Vi kunne ikke fastslå en tilsvarende distributionsret for DeTars’ afprøvede desktopmotor. Tiderne gælder modelkørsler på tekster på 200–290 tegn. Betaen starter en ny proces ved hver scanning. [Alle eksempler og målinger](docs/model-selection/results.md) · [Licenser og endeligt motorvalg](docs/build/runtime-licences.md)
+## Sikkerhedstest
 
-### Hent modellen separat
+0.2.2 bestod kontrol af diskbilledet og appens signatur. Med netværket blokeret testede vi scanning og gendannelse fra DMG’en. Alle 20 referenceeksempler gav de forventede modelmarkeringer, og syv særskilte prøver af de danske regler bestod. Det er en kontrol af kendte eksempler. Nye tekster kan stadig give fejl.
 
-Til almindelig brug følger modellen med appen. Til egne forsøg kan du hente præcis den `.whl`-fil, som betaen bruger. Det er en Python-modelpakke på ca. 101 MB. [Hent DaCy Small 0.2.0 fra Hugging Face](https://huggingface.co/chcaa/da_dacy_small_trf/resolve/17a2ed0d197543c3ce82f67daec4dcd43a48cfc0/da_dacy_small_trf-any-py3-none-any.whl) · [Fastlåste Python-versioner](engine/requirements.lock) · [Byg og test lokalt](docs/build/build.md)
+Vi gennemgik 66 sikkerhedsvarsler fra den tidligere beta og opdaterede PyTorch og filelock. Der er fortsat 29 forskellige varsler for det medfølgende Transformers-bibliotek. Med appens faste model fandt vi ingen vej fra tekstfeltet til de berørte funktioner. Du kan tjekke din download mod den offentliggjorte SHA-256. [Testresultater og kontrolsum](SECURITY.md) · [Rapportér en sårbarhed privat](https://github.com/somejuandk/Juanonymizer/security/advisories/new)
 
-## Bidrag og andre platforme
+## Gratis at bruge og bygge videre på
 
-Har du prøvet appen på en anden Mac? Opret gerne et issue med chip, macOS-version og resultatet af den fiktive prøve. Brug også fiktive eksempler, når du foreslår en ny dansk regel. Sikkerhedsproblemer kan rapporteres privat. [Rapportér et sikkerhedsproblem](https://github.com/somejuandk/Juanonymizer/security/advisories/new)
+Juanonymizer er gratis. Du må bruge, ændre, forke og dele projektets kode under Apache 2.0. Bevar de relevante licenser og krediteringer, når du deler en kopi. Tak til DaCy-udviklerne for den danske model og til Jón Friðrik Daðason for Nordic ELECTRA-Small, som modellen bygger på. Model, grundmodel og biblioteker har deres egne licenser. [Licens](LICENSE) · [Kreditering](NOTICE) · [Tredjepartskode og kilder](docs/build/tredjepart.md)
 
-Bidrag til en Windows- eller Linux-version er velkomne. Du kan starte en diskussion i et issue, sende et pull request eller forke projektet til egne behov. Mac-brugerfladen ligger i `app/`, og den danske scanner i `engine/`. Projektets kode er udgivet under Apache 2.0. [Licens](LICENSE) · [Kreditering af model og biblioteker](NOTICE)
+Forslag, danske testeksempler og bidrag til fx en Windows-version er velkomne. Brug gerne fiktive data, når du opretter et issue eller et pull request. [Byg appen fra kilde](docs/build/build.md)
+
+Hvis appen hjalp dig, vil jeg sætte pris på en **stjerne på GitHub**. [Giv projektet en stjerne](https://github.com/somejuandk/Juanonymizer)

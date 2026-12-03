@@ -75,7 +75,7 @@ enum LocalScan {
     static func run(_ text: String) throws -> Detection {
         guard let resources = Bundle.main.resourceURL else { throw CocoaError(.fileNoSuchFile) }
         let proc = Process()
-        proc.executableURL = resources.appendingPathComponent("Runtime/bin/python3.10")
+        proc.executableURL = resources.appendingPathComponent("Runtime/bin/python3.11")
         proc.arguments = ["-I", "-B", resources.appendingPathComponent("scan.py").path]
         let cache = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: cache, withIntermediateDirectories: false,

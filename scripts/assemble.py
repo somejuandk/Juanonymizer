@@ -4,14 +4,14 @@ import sys
 from pathlib import Path
 
 site, wheels, runtime = map(Path, sys.argv[1:])
-assert site == runtime / "lib/python3.10/site-packages"
+assert site == runtime / "lib/python3.11/site-packages"
 assert runtime.parent.name == "Resources" and runtime.parent.parent.name == "Contents"
 shutil.rmtree(site)
 wheels.rename(site)
 # Console entry points carry build-machine shebangs and are unused by the app.
 shutil.rmtree(site / "bin", ignore_errors=True)
 for path in (runtime / "bin").iterdir():
-    if path.name != "python3.10":
+    if path.name != "python3.11":
         path.unlink()
 for directory in [runtime / "include", runtime / "share", runtime / "lib/pkgconfig"]:
     shutil.rmtree(directory, ignore_errors=True)

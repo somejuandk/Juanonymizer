@@ -23,7 +23,7 @@ Appens installationskontrol bruger samme lokale proces og model som knappen **Sc
 ```sh
 app="/Volumes/Juanonymizer/Juanonymizer.app"
 "$app/Contents/MacOS/Juanonymizer" --check-installation
-HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 "$app/Contents/Resources/Runtime/bin/python3.10" -I -B scripts/verify-scans.py
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 "$app/Contents/Resources/Runtime/bin/python3.11" -I -B scripts/verify-scans.py
 ```
 
 Den sidste kontrol sammenholder de rå DaCy-markeringer med de 20 gemte kørsler og tester de syv feltkontroller separat. Det måler reproducerbarhed af den testede motor. Nye tekster og hele brugerrejsen kræver særskilt evaluering.
