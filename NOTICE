@@ -7,4 +7,4 @@ Model package license: Apache-2.0. Original weights distributed unchanged. Juano
 The model builds on electra-small-nordic by Jón Friðrik Daðason, licensed under CC BY 4.0, https://huggingface.co/jonfd/electra-small-nordic and https://creativecommons.org/licenses/by/4.0/.
 Model training sources, contributors and the original model card are included in the da_dacy_small_trf package (meta.json and README.md).
 
-The bundled CPython distribution, spaCy, PyTorch, NumPy and their dependencies retain their respective licenses. See Licenses/Python and Runtime/lib/python3.10/site-packages in the application resources for original package notices and licenses.
+The bundled CPython distribution, spaCy, PyTorch, NumPy and their dependencies retain their respective licenses. See Licenses/Python and Runtime/lib/python3.11/site-packages in the application resources for original package notices and licenses.

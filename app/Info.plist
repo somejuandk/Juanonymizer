@@ -5,8 +5,8 @@
 <key>CFBundleIdentifier</key><string>dk.juanonymizer.mac</string>
 <key>CFBundleExecutable</key><string>Juanonymizer</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>3</string>
-<key>CFBundleShortVersionString</key><string>0.2.1</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>0.2.2</string>
 <key>CFBundleDevelopmentRegion</key><string>da</string>
 <key>CFBundleLocalizations</key><array><string>da</string></array>
 <key>LSMinimumSystemVersion</key><string>15.0</string>

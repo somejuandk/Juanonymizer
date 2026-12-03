@@ -19,18 +19,18 @@ fetch() {
 
 wheel="$acq/da_dacy_small_trf-0.2.0-py3-none-any.whl"
 fetch "$wheel" a2375d7fa15779923cc3583195eabb5276c656acd11d3ac95b645d33fba6ecc1 'https://huggingface.co/chcaa/da_dacy_small_trf/resolve/17a2ed0d197543c3ce82f67daec4dcd43a48cfc0/da_dacy_small_trf-any-py3-none-any.whl'
-fetch "$acq/python-full.tar.zst" 3f8f56c9001ca6c1e4ab9f4d79db954b62a339a95f3ce3ace62a7b315c07b66b 'https://github.com/astral-sh/python-build-standalone/releases/download/20260602/cpython-3.10.20%2B20260602-aarch64-apple-darwin-pgo%2Blto-full.tar.zst'
+fetch "$acq/python-3.11.18-full.tar.zst" 11e5947ee3fb0a68aa14a1199a54b3512d418853718d459545a866246d47a055 'https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.11.18%2B20261201-aarch64-apple-darwin-pgo%2Blto-full.tar.zst'
 stage=$(mktemp -d "$build/stage.XXXXXX")
 image="$stage/image"
 app="$image/Juanonymizer.app"
 contents="$app/Contents"
 res="$contents/Resources"
 mkdir -p "$res/Licenses" "$contents/MacOS" "$stage/python"
-tar -xf "$acq/python-full.tar.zst" -C "$stage" python/install python/licenses
+tar -xf "$acq/python-3.11.18-full.tar.zst" -C "$stage" python/install python/licenses
 mv "$stage/python/licenses" "$res/Licenses/Python"
 mv "$stage/python/install" "$res/Runtime"
-python="$res/Runtime/bin/python3.10"
-site="$res/Runtime/lib/python3.10/site-packages"
+python="$res/Runtime/bin/python3.11"
+site="$res/Runtime/lib/python3.11/site-packages"
 # Stage exactly the locked dependencies into the private interpreter.
 uv --cache-dir "$build/uv" pip install --only-binary=:all: --no-deps --link-mode copy \
     --python "$python" --target "$stage/site" -r engine/requirements.lock "$wheel"
