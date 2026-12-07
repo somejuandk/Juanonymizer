@@ -1,0 +1,346 @@
+[
+  {
+    "original": "Hej Signe\n\nVi mangler stadig de to underskrifter på aftalen. Rasmus Bjerre følger op på torsdag. Hvis du får den sidste underskrift inden da, må du gerne give Rasmus besked på rasmus.bjerre@example.com, så vi undgår at rykke kunden to gange.\n\nBedste hilsner\nLiv",
+    "expected": [
+      [
+        4,
+        9,
+        "PER",
+        "Signe"
+      ],
+      [
+        61,
+        74,
+        "PER",
+        "Rasmus Bjerre"
+      ],
+      [
+        159,
+        165,
+        "PER",
+        "Rasmus"
+      ],
+      [
+        258,
+        261,
+        "PER",
+        "Liv"
+      ]
+    ]
+  },
+  {
+    "original": "Jeg har bestilt afhentning af en vaskemaskine på ordre 70631. I har den gamle adresse i systemet. Den skal hentes hos Freja Møller på Kløvervænget 14B, 3. tv., 4700 Næstved. Porten er åben mellem kl. 9 og 11, og der er elevator. Kan I bekræfte, at chaufføren har fået besked?",
+    "expected": [
+      [
+        118,
+        130,
+        "ORG",
+        "Freja Møller"
+      ],
+      [
+        134,
+        146,
+        "LOC",
+        "Kløvervænget"
+      ],
+      [
+        160,
+        172,
+        "MISC",
+        "4700 Næstved"
+      ]
+    ]
+  },
+  {
+    "original": "Fra mandag den 12. april foregår aflevering af bøger på Silkeborg Bibliotek ved indgangen mod havnen. Den normale afleveringsautomat er ude af drift til og med onsdag. Har du lånt bøger på en anden filial, kan du også aflevere dem her.",
+    "expected": [
+      [
+        56,
+        75,
+        "LOC",
+        "Silkeborg Bibliotek"
+      ]
+    ]
+  },
+  {
+    "original": "Noter fra statusmødet: Anne Lund sender budgetudkastet til Malik inden frokost. Anne Friis tjekker tallene fredag. Det er Anne Friis, der giver grønt lys, før Malik må sende budgettet til bestyrelsen.",
+    "expected": [
+      [
+        23,
+        32,
+        "PER",
+        "Anne Lund"
+      ],
+      [
+        59,
+        64,
+        "ORG",
+        "Malik"
+      ],
+      [
+        80,
+        90,
+        "PER",
+        "Anne Friis"
+      ],
+      [
+        122,
+        132,
+        "PER",
+        "Anne Friis"
+      ],
+      [
+        159,
+        164,
+        "ORG",
+        "Malik"
+      ]
+    ]
+  },
+  {
+    "original": "Hej bogholderi\n\nJeg kom til at betale faktura 58374 to gange den 6. maj. Begge betalinger var på 875 kr. Kan I tilbageføre den ene til reg.nr. 0000, konto 0000198274? Den anden betaling skal blive stående.\n\nVenlig hilsen\nIda Winther",
+    "expected": [
+      [
+        221,
+        232,
+        "PER",
+        "Ida Winther"
+      ]
+    ]
+  },
+  {
+    "original": "Telefonnotat: Søren Birk har fået en tid til genoptræning på tirsdag kl. 13. Han kan først komme efter kl. 15, fordi han henter sin datter i skole. Klinikken har lovet at ringe tilbage på 00 24 68 10 inden mandag kl. 12.",
+    "expected": [
+      [
+        14,
+        24,
+        "PER",
+        "Søren Birk"
+      ]
+    ]
+  },
+  {
+    "original": "Hej igen\n\nTak for oplægget. Vi vælger den lille workshop for otte deltagere. Kan du sende programmet senest fredag, så jeg kan dele det med holdet?\n\nVenlig hilsen\nNanna Østergaard\nTeamleder, Englod Analyse\nnanna.oestergaard@example.com",
+    "expected": [
+      [
+        163,
+        179,
+        "PER",
+        "Nanna Østergaard"
+      ],
+      [
+        191,
+        205,
+        "ORG",
+        "Englod Analyse"
+      ]
+    ]
+  },
+  {
+    "original": "Besked til lønkontoret: Min lønseddel viser 28 timer, men jeg arbejdede 32 timer i uge 39. Mit medarbejdernummer er 62184. Jeg har allerede sendt vagtplanen til jer. Vil I tjekke de fire timer inden næste lønkørsel?\n\nHilsen\nEmil Nørby",
+    "expected": [
+      [
+        224,
+        234,
+        "PER",
+        "Emil Nørby"
+      ]
+    ]
+  },
+  {
+    "original": "Hej support\n\nNår jeg logger ind som liva.skov, får jeg beskeden »Adgang nægtet«. Min kollega kan åbne den samme rapport. Det begyndte lige efter, at jeg skiftede fra salg til indkøb. Jeg har prøvet både Safari og Chrome.\n\nMvh. Liva",
+    "expected": [
+      [
+        65,
+        78,
+        "MISC",
+        "Adgang nægtet"
+      ],
+      [
+        203,
+        209,
+        "ORG",
+        "Safari"
+      ],
+      [
+        227,
+        231,
+        "PER",
+        "Liva"
+      ]
+    ]
+  },
+  {
+    "original": "Til kursussekretariatet\n\nJeg har fået besked om, at mit bevis for kurset i førstehjælp er klar, men knappen til at hente det er grå. På min tilmelding står der CPR-nr. 140280-0000. Kurset varede seks timer, og jeg deltog hele dagen. Kan I sende beviset igen?\n\nHilsen\nVera",
+    "expected": [
+      [
+        267,
+        271,
+        "PER",
+        "Vera"
+      ]
+    ]
+  },
+  {
+    "original": "Udkast til skilt ved indgangen:\n\nLørdag åbner svømmehallen kl. 12 på grund af rengøring. Billetter købt til morgensvømning kan bruges hele dagen. Omklædningen lukker som sædvanlig kl. 17.30, en halv time efter bassinet.",
+    "expected": []
+  },
+  {
+    "original": "Mødenote fra værkstedet: Vi kan først frigive cyklen, når ejeren har godkendt prisen. Aishas overslag lyder på 1.450 kr. inkl. reservedele. Bo sender overslaget til ejeren i dag. Hvis der kommer et ja, bestiller Aisha delene med det samme.",
+    "expected": [
+      [
+        86,
+        101,
+        "ORG",
+        "Aishas overslag"
+      ],
+      [
+        140,
+        142,
+        "PER",
+        "Bo"
+      ],
+      [
+        212,
+        217,
+        "ORG",
+        "Aisha"
+      ]
+    ]
+  },
+  {
+    "original": "Hej Maja\n\nTak, så tager vi det store lokale. Min kollega kommer og stiller op kl. 8.15.\n\nBh. Tue\n\nDen 4. marts skrev Maja Kjær:\n> Vi har to ledige lokaler til jeres kursus. Det store har plads til 24 og det lille til 12. Hvilket vil I reservere?",
+    "expected": [
+      [
+        4,
+        8,
+        "PER",
+        "Maja"
+      ],
+      [
+        93,
+        96,
+        "PER",
+        "Tue"
+      ],
+      [
+        117,
+        126,
+        "PER",
+        "Maja Kjær"
+      ]
+    ]
+  },
+  {
+    "original": "Besked fra beboer: Der drypper vand fra røret under køkkenvasken, også når hanen er lukket. Jeg har sat en spand under. Viceværten må gerne låse sig ind, mens jeg er på arbejde. Koden til nøgleboksen er 8042. Den nye pakning ligger i den øverste skuffe.\n\nHilsen\nPernille",
+    "expected": [
+      [
+        262,
+        270,
+        "PER",
+        "Pernille"
+      ]
+    ]
+  },
+  {
+    "original": "Kort referat fra gårsdagens møde: ali saeed tager imod de nye frivillige ved hovedindgangen. louise sørger for kaffe til 18 personer. Hvis der kommer flere end 18, henter Ali ekstra stole, mens Louise bliver ved indgangen.",
+    "expected": [
+      [
+        93,
+        99,
+        "MISC",
+        "louise"
+      ],
+      [
+        171,
+        174,
+        "PER",
+        "Ali"
+      ],
+      [
+        194,
+        200,
+        "PER",
+        "Louise"
+      ]
+    ]
+  },
+  {
+    "original": "Hej parkeringsservice\n\nJeg betalte for parkering fra 10.00 til 12.00 i zone 314, men fik alligevel en kontrolafgift kl. 11.20. På kvitteringen står nummerpladen som AB 12 354. På bilen står der AB 12 345. Kan I se på sagen?\n\nVenlig hilsen\nSofie",
+    "expected": [
+      [
+        165,
+        170,
+        "MISC",
+        "AB 12"
+      ],
+      [
+        194,
+        199,
+        "MISC",
+        "AB 12"
+      ],
+      [
+        239,
+        244,
+        "PER",
+        "Sofie"
+      ]
+    ]
+  },
+  {
+    "original": "Sådan afkalker du kaffemaskinen i fælleskøkkenet: Fyld beholderen med 1 liter vand og 100 ml afkalkningsmiddel. Hold den blå knap nede i 3 sekunder. Når lampen slukker, skal du skylle beholderen og køre to omgange med rent vand.",
+    "expected": []
+  },
+  {
+    "original": "Hej redaktion\n\nMit navn står stadig på deltagerlisten, selv om jeg meldte afbud. Det gælder siden https://tilmelding.example.org/deltagere/ella-vang-427. Vil I fjerne min profil fra listen? Selve arrangementet skal stadig være synligt.\n\nTak for hjælpen\nElla Vang",
+    "expected": [
+      [
+        253,
+        262,
+        "PER",
+        "Ella Vang"
+      ]
+    ]
+  },
+  {
+    "original": "Besked til HR: Jeg vil gerne flytte min første arbejdsdag fra 1. juni til 8. juni. Min søn, Noa Bæk, skal opereres den 2. juni, og jeg har brug for at være hjemme resten af ugen. Jeg kan stadig deltage i velkomstmødet online den 1. juni.\n\nHilsen\nKatrine Bæk",
+    "expected": [
+      [
+        11,
+        13,
+        "ORG",
+        "HR"
+      ],
+      [
+        92,
+        99,
+        "PER",
+        "Noa Bæk"
+      ],
+      [
+        246,
+        257,
+        "PER",
+        "Katrine Bæk"
+      ]
+    ]
+  },
+  {
+    "original": "Hej medlemsservice\n\nMin datter Liv og jeg får begge jeres nyhedsbrev på den samme mailadresse, siv.holm@example.com. Vil I afmelde nyhedsbrevet for mit medlemsnummer 50381? Livs medlemsnummer er 50318, og hun vil gerne fortsætte. Begge medlemskaber skal stadig være aktive.\n\nHilsen\nSiv Holm",
+    "expected": [
+      [
+        31,
+        34,
+        "PER",
+        "Liv"
+      ],
+      [
+        282,
+        290,
+        "PER",
+        "Siv Holm"
+      ]
+    ]
+  }
+]
