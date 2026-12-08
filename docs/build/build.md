@@ -14,7 +14,7 @@ Et distributionsbyg køres med en gyldig Developer ID Application-identitet i n�
 DEVELOPER_ID_APPLICATION='Developer ID Application: …' NOTARY_PROFILE='…' ./scripts/build.sh
 ```
 
-Bygningen foretager en lokal scanning før komprimering. Udgivelsesforløbet indsender DMG’en til Apple, hæfter notariseringsbilletten på og validerer billetten. Udgivelsesforløbet skal afprøves med udgiverens identitet. Vedhæft den færdige DMG til den tilsvarende version i GitHub Releases. Vælg **Latest** for den godkendte 0.3.0-udgivelse. Angiv, hvilken signering det faktiske diskbillede har. [Apple om distribution med Developer ID](https://developer.apple.com/developer-id/)
+Bygningen foretager en lokal scanning før komprimering. Udgivelsesforløbet indsender DMG’en til Apple, hæfter notariseringsbilletten på og validerer billetten. Udgivelsesforløbet skal afprøves med udgiverens identitet. Vedhæft den færdige DMG til den tilsvarende version i GitHub Releases. Vælg **Latest** for den godkendte udgivelse. Angiv, hvilken signering det faktiske diskbillede har. [Apple om distribution med Developer ID](https://developer.apple.com/developer-id/)
 
 ## Kontrol
 
