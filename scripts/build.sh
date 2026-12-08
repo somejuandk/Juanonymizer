@@ -40,6 +40,7 @@ cp LICENSE NOTICE "$res/"
 cp engine/scan.py "$res/"
 "$python" -I -B scripts/bundle-checks.py "$res"
 cp app/Info.plist "$contents/"
+cp app/AppIcon.icns "$res/"
 xcrun swiftc -parse-as-library -O -module-cache-path "$build/swift-cache" \
     -target arm64-apple-macosx15.0 app/App.swift app/TerminalCLI.swift -o "$contents/MacOS/Juanonymizer"
 cp "$contents/MacOS/Juanonymizer" "$contents/Helpers/JuanonymizerCLIHelper"

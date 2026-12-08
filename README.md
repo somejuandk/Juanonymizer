@@ -8,7 +8,7 @@
 
 **Skjul personoplysninger i din tekst ved hjælp af en lokal dansk sprogmodel, før du sender den til ChatGPT, Claude eller en anden AI-chat. Gendan personoplysninger i svaret, når du skal bruge det igen.**
 
-**[Hent Juanonymizer 0.3.0 til Mac](https://github.com/somejuandk/Juanonymizer/releases/download/v0.3.0/Juanonymizer-0.3.0-arm64-local.dmg)** · 387 MB · [Installation](#installation) · [Sikkerhedstest](#sikkerhedstest)
+**[Hent Juanonymizer 0.3.1 til Mac](https://github.com/somejuandk/Juanonymizer/releases/download/v0.3.1/Juanonymizer-0.3.1-arm64-local.dmg)** · 388 MB · [Installation](#installation) · [Sikkerhedstest](#sikkerhedstest)
 
 Du skal bruge en **Mac med Apple-chip (M1 eller nyere) og macOS 15 eller nyere**.
 
@@ -67,7 +67,7 @@ Appen er afprøvet på én 14″ MacBook Pro med M4 og macOS 15.3.1.
 
 Giv en agent med lokal adgang til din Mac denne besked:
 
-> Hjælp mig med at installere Juanonymizer fra https://github.com/somejuandk/Juanonymizer. Tjek min chip og macOS-version, hent DMG-filen til Juanonymizer 0.3.0 fra repoets udgivelser, og sammenlign dens SHA-256 med SECURITY.md. Installér den i Programmer, lad mig selv godkende en eventuel macOS-advarsel, og vis mig beskyttelse og gendannelse med et fiktivt eksempel.
+> Hjælp mig med at installere Juanonymizer fra https://github.com/somejuandk/Juanonymizer. Tjek min chip og macOS-version, hent DMG-filen til Juanonymizer 0.3.1 fra repoets udgivelser, og sammenlign dens SHA-256 med SECURITY.md. Installér den i Programmer, lad mig selv godkende en eventuel macOS-advarsel, og vis mig beskyttelse og gendannelse med et fiktivt eksempel.
 
 </details>
 

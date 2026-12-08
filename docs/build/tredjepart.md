@@ -1,4 +1,4 @@
-# Tredjepartskode i Juanonymizer 0.3.0
+# Tredjepartskode i Juanonymizer 0.3.1
 
 Juanonymizers egen kode og dokumentation udgives under Apache 2.0. Modellen, Python og de medfølgende biblioteker beholder hver deres licenser. Brug denne oversigt sammen med de originale licensfiler, hvis du vil distribuere appen videre. [Projektets licens](../../LICENSE) · [NOTICE](../../NOTICE)
 
