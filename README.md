@@ -8,7 +8,7 @@
 
 **Skjul personoplysninger i din tekst ved hjælp af en lokal dansk sprogmodel, før du sender den til ChatGPT, Claude eller en anden AI-chat. Gendan personoplysninger i svaret, når du skal bruge det igen.**
 
-**[Hent Juanonymizer 0.3.1 til Mac](https://github.com/somejuandk/Juanonymizer/releases/download/v0.3.1/Juanonymizer-0.3.1-arm64-local.dmg)** · 388 MB · [Installation](#installation) · [Sikkerhedstest](#sikkerhedstest)
+**[Hent Juanonymizer 0.3.2 til Mac](https://github.com/somejuandk/Juanonymizer/releases/download/v0.3.2/Juanonymizer-0.3.2-arm64-local.dmg)** · 388 MB · [Installation](#installation) · [Sikkerhedstest](#sikkerhedstest)
 
 Du skal bruge en **Mac med Apple-chip (M1 eller nyere) og macOS 15 eller nyere**.
 
@@ -57,17 +57,32 @@ Det kaldes **pseudonymisering**, fordi appen kan sætte de oprindelige oplysning
 Appen er afprøvet på én 14″ MacBook Pro med M4 og macOS 15.3.1.
 
 1. Hent DMG-filen via downloadlinket øverst på siden. Åbn diskbilledet, og træk **Juanonymizer** over på **Programmer**.
-2. Åbn **Juanonymizer** fra **Programmer**. DaCy og alt andet, appen skal bruge, følger med.
+2. Åbn **Juanonymizer** fra **Programmer**. Første gang viser macOS en advarsel. Følg de fire trin under [Første gang: macOS advarer om appen](#første-gang-macos-advarer-om-appen). DaCy og alt andet, appen skal bruge, følger med.
 3. Vælg **Scan tekst** på supportnotatet i vinduet. Appen tager op til 100.000 tegn pr. scanning. Du kan dele en længere tekst i flere scanninger i samme samtale.
 
-**Hvis macOS ikke kan bekræfte udvikleren**, så kontrollér først, at filen kommer fra projektets GitHub-udgivelse, og sammenlign dens SHA-256 med SECURITY.md. Har du tillid til filen, kan du efter første åbningsforsøg gå til **Systemindstillinger → Anonymitet & sikkerhed → Åbn alligevel**. Hvis macOS melder om skadelig software eller en beskadiget fil, skal du afbryde installationen. [Apples vejledning](https://support.apple.com/da-dk/102445)
+### Første gang: macOS advarer om appen
+
+Første gang du åbner Juanonymizer, markerer macOS appen som usikker og vil ikke åbne den. Det sker, fordi appen ikke er signeret og notariseret hos Apple endnu. Advarslen siger ikke noget om, hvad appen gør. Du kommer forbi den på under et minut:
+
+1. **Åbn appen, og klik på OK i advarslen.** macOS skriver, at Apple ikke kan undersøge “Juanonymizer” for skadelig software. Vælg **OK**, ikke **Flyt til papirkurv**.
+2. **Åbn Systemindstillinger → Anonymitet og sikkerhed**, og rul ned til afsnittet **Sikkerhed**.
+3. **Klik på Åbn alligevel** ud for Juanonymizer. Knappen kommer først frem, når du har prøvet at åbne appen og lukket advarslen i trin 1. Kan du ikke se den, så åbn appen en gang til, og klik på **OK** igen.
+4. **Klik på Åbn**, når advarslen vises igen, og godkend med din adgangskode eller Touch ID.
+
+Det skal du kun gøre én gang. Derefter åbner appen som alle andre. [Apples vejledning](https://support.apple.com/da-dk/102445)
+
+**Er det sikkert?** Appen er testet for sikkerhed, og intet forlader din Mac. Den kører i Apples sandkasse uden adgang til netværket, så den kan ikke sende din tekst nogen steder hen. Koden ligger åbent, og du kan sammenligne filens SHA-256 med værdien i SECURITY.md, hvis du vil være sikker på, at du har den rigtige fil. [Sikkerhedstest og SHA-256](SECURITY.md)
+
+**Hvornår skal du stoppe?** Hvis macOS skriver noget andet end ovenfor, for eksempel at appen er beskadiget eller vil beskadige din computer. Så er filen ikke den, der blev udgivet. Slet den, og hent den igen fra [projektets udgivelser](https://github.com/somejuandk/Juanonymizer/releases).
+
+**Bliver det nemmere?** Ja, hvis nok mennesker synes, appen er nyttig. Så bliver den signeret og notariseret hos Apple, og advarslen forsvinder. En [stjerne på GitHub](https://github.com/somejuandk/Juanonymizer) er den nemmeste måde at vise det på.
 
 <details>
 <summary>Installér med hjælp fra en agent</summary>
 
 Giv en agent med lokal adgang til din Mac denne besked:
 
-> Hjælp mig med at installere Juanonymizer fra https://github.com/somejuandk/Juanonymizer. Tjek min chip og macOS-version, hent DMG-filen til Juanonymizer 0.3.1 fra repoets udgivelser, og sammenlign dens SHA-256 med SECURITY.md. Installér den i Programmer, lad mig selv godkende en eventuel macOS-advarsel, og vis mig beskyttelse og gendannelse med et fiktivt eksempel.
+> Hjælp mig med at installere Juanonymizer fra https://github.com/somejuandk/Juanonymizer. Tjek min chip og macOS-version, hent DMG-filen til Juanonymizer 0.3.2 fra repoets udgivelser, og sammenlign dens SHA-256 med SECURITY.md. Installér den i Programmer, lad mig selv godkende en eventuel macOS-advarsel, og vis mig beskyttelse og gendannelse med et fiktivt eksempel.
 
 </details>
 

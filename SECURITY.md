@@ -1,4 +1,4 @@
-# Sikkerhed i Juanonymizer 0.3.1
+# Sikkerhed i Juanonymizer 0.3.2
 
 Rapportér en mulig sårbarhed privat via GitHubs **Report a vulnerability**. Brug fiktive data, hvis du vil vise et eksempel. [Privat rapportering](https://github.com/somejuandk/Juanonymizer/security/advisories/new)
 
@@ -6,9 +6,9 @@ Rapportér en mulig sårbarhed privat via GitHubs **Report a vulnerability**. Br
 
 | DMG til Apple Silicon | Værdi |
 |---|---|
-| Filnavn | `Juanonymizer-0.3.1-arm64-local.dmg` |
-| Filstørrelse i bytes | 387884199 |
-| SHA-256 | `4e76eb76f0610333a66c504658e16d2a6f5f7b51e464744a6b4b62dbf1634d91` |
+| Filnavn | `Juanonymizer-0.3.2-arm64-local.dmg` |
+| Filstørrelse i bytes | 387985444 |
+| SHA-256 | `4c605909ae38d147b8c3f23e1fcb987ced355721f07cecbbb20d92af87ebe433` |
 
 Hent appen fra projektets GitHub Releases. Du kan beregne filens SHA-256 med `shasum -a 256` efterfulgt af filens sti. Diskbilledet er kontrolleret med `hdiutil verify`, og appen i det bestod signaturkontrollen samt installations-, scannings-, CLI- og privatlivsprøven. [Officielle udgivelser](https://github.com/somejuandk/Juanonymizer/releases)
 

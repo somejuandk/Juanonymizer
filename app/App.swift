@@ -379,6 +379,9 @@ struct ScanView: View {
                     .keyboardShortcut(.return, modifiers: .command)
                     .disabled(busy || source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ||
                               (protecting && (input.unicodeScalars.count > 100_000 || protected != nil)))
+                Button("Ryd tekst") { if protecting { input = "" } else { reply = "" } }
+                    .disabled(busy || source.isEmpty)
+                    .help("Tømmer tekstfeltet. Samtalens koblinger bliver bevaret.")
                 if busy { ProgressView().controlSize(.small); Text("Scanner lokalt…") }
                 Spacer()
                 if protecting { Text("\(input.unicodeScalars.count) / 100.000 tegn").foregroundStyle(.secondary) }
