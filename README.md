@@ -67,7 +67,7 @@ Første gang du åbner Juanonymizer, markerer macOS appen som usikker og vil ikk
 1. **Åbn appen, og klik på OK i advarslen.** macOS skriver, at Apple ikke kan undersøge “Juanonymizer” for skadelig software. Vælg **OK**, ikke **Flyt til papirkurv**.
 2. **Åbn Systemindstillinger → Anonymitet og sikkerhed**, og rul ned til afsnittet **Sikkerhed**.
 3. **Klik på Åbn alligevel** ud for Juanonymizer. Knappen kommer først frem, når du har prøvet at åbne appen og lukket advarslen i trin 1. Kan du ikke se den, så åbn appen en gang til, og klik på **OK** igen.
-4. **Klik på Åbn**, når advarslen vises igen, og godkend med din adgangskode eller Touch ID.
+4. **Klik på Åbn**, når advarslen vises igen. Beder macOS om din adgangskode eller Touch ID, så godkend.
 
 Det skal du kun gøre én gang. Derefter åbner appen som alle andre. [Apples vejledning](https://support.apple.com/da-dk/102445)
 
